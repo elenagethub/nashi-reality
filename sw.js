@@ -1,5 +1,5 @@
 // Офлайн-режим: оболочка из кэша с фоновым обновлением, данные — сначала из сети.
-const CACHE = 'nr-202612091224';
+const CACHE = 'nr-202612091226';
 const SHELL = ['./', 'index.html', 'logo.svg', 'icon-192.png', 'icon-512.png', 'icon-180.png', 'manifest.webmanifest',
   'data/events.json', 'data/gear.json', 'data/creators.json',
   'content/plan.html', 'content/blind.html', 'content/shotlist.html', 'content/gear-intro.html', 'content/creators-intro.html'];
