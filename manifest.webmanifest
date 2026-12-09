@@ -1,0 +1,16 @@
+{
+  "name": "Наши реалити",
+  "short_name": "Реалити",
+  "description": "Шоу, гонки и приключения для пары 40+: каталог, заявки, календарь, план.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5eee3",
+  "theme_color": "#a9d4f1",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
