@@ -330,6 +330,13 @@ h1,h2,h3,.mhead{font-variant-numeric:lining-nums}
 header.top{padding-top:env(safe-area-inset-top)}
 .wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
 main{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+.whenline{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.whenline::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--good);flex:none}
+.whenline.any{color:var(--deep)}.whenline.any::before{background:var(--accent)}
+.whenline.no{color:var(--muted);font-weight:600}.whenline.no::before{background:var(--line)}
+.period{display:flex;gap:8px;flex-wrap:wrap}.period[hidden]{display:none}
+.period label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+input[type=date]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 
 /* телефон и планшет */
 .tag{white-space:normal;overflow-wrap:anywhere;max-width:100%}
@@ -417,6 +424,7 @@ details.fmore > .fbody{display:flex;flex-direction:column;gap:10px;padding-top:6
       <input type="search" id="q" placeholder="Поиск: Spartan, Шаолинь, тук-тук…" aria-label="Поиск по каталогу">
       <label>Сортировка
         <select id="sort">
+          <option value="date">Ближайшая дата</option>
           <option value="start">С чего начать</option>
           <option value="cost">Сначала дешёвые</option>
           <option value="content">Лучший контент</option>
@@ -428,6 +436,20 @@ details.fmore > .fbody{display:flex;flex-direction:column;gap:10px;padding-top:6
       <button class="chip" id="onlyfav" aria-pressed="false">★ Избранное</button>
       <button class="chip" id="showhid" aria-pressed="false">Скрытые (0)</button>
       <button class="chip" id="onlynew" aria-pressed="false">Новые за 2 недели</button>
+      <label>Когда
+        <select id="when">
+          <option value="real">Есть дата или в любое время</option>
+          <option value="dated">Только с точной датой</option>
+          <option value="m3">Ближайшие 3 месяца</option>
+          <option value="m6">Ближайшие 6 месяцев</option>
+          <option value="spring">Весна 2027 (март–май)</option>
+          <option value="summer">Лето 2027 (июнь–август)</option>
+          <option value="autumn">Осень 2027 (сентябрь–ноябрь)</option>
+          <option value="custom">Свой период</option>
+          <option value="all">Все, включая без даты</option>
+        </select>
+      </label>
+      <span class="period" id="period" hidden><label>с <input type="date" id="pfrom"></label><label>по <input type="date" id="pto"></label></span>
       <button class="chip" id="firstev" aria-pressed="false">Первый ивент: март–май 2027</button>
       <label>Бюджет на двоих до $ <input type="number" id="budget" min="0" step="50" inputmode="numeric" placeholder="напр. 1500" style="width:120px"></label>
       <button class="chip" id="reset">Сбросить</button>
@@ -639,7 +661,7 @@ const L={
 };
 const ORDER={region:['Малайзия','ЮВА','Китай','Азия','Россия и СНГ','Мир'],fitness:['beginner','medium','hard','extreme'],costb:['free','lt100','lt500','gt500','unk'],statusb:['open','conf','rec','watch'],access_ru:['open','visa','unknown'],filming:['tv','organizer_media','self_only']};
 const FSETS=['region','type','costb','fitness','filming','statusb','access_ru'];
-const state={showHid:false,region:new Set(),type:new Set(),costb:new Set(),fitness:new Set(),filming:new Set(),statusb:new Set(),access_ru:new Set(),my:new Set(),q:'',sort:'start',fav:false,isnew:false,first:false,budget:null};
+const state={showHid:false,region:new Set(),type:new Set(),costb:new Set(),fitness:new Set(),filming:new Set(),statusb:new Set(),access_ru:new Set(),my:new Set(),q:'',sort:'date',when:'real',from:null,to:null,fav:false,isnew:false,first:false,budget:null};
 let EV=[],CAT=[];
 
 function projMonth(e){
@@ -663,6 +685,8 @@ function derive(e){
   e.past=!e.rolling&&!!ref&&daysTo(ref)<0;
   e.recurring=e.recurs==='yearly'||e.recurs==='several_per_year'||(Array.isArray(e.usual_months)&&e.usual_months.length>0);
   e.hidden=e.past&&!e.recurring;
+  e.upcoming=!e.past&&!!e.sd&&daysTo(e.ed||e.sd)>=0;
+  e.dated=e.upcoming||e.rolling;
   e.proj=e.past&&e.recurring?projMonth(e):null;
   e.dlive=e.past?null:e.dd;
   e.isNew=isoOk(e.added)&&daysTo(e.added)>=-14&&daysTo(e.added)<=0;
@@ -711,6 +735,7 @@ function card(e){
   const f=el('button','fav',t.fav?'★':'☆');f.type='button';f.setAttribute('aria-pressed',t.fav);f.setAttribute('aria-label','В избранное');
   f.onclick=()=>{const nf=!Store.rec(e.tid).fav;Store.setTrack(e.tid,{fav:nf});f.textContent=nf?'★':'☆';f.setAttribute('aria-pressed',nf);if(state.fav)render()};
   h.append(f);c.append(h);
+  const wl=el('div','whenline '+(e.upcoming?'ok':e.rolling?'any':'no'),e.upcoming?fmtRange(e)+(daysTo(e.sd)>0?' · через '+daysTo(e.sd)+' дн.':''):e.rolling?'В любое время, по записи':'Дата не объявлена'+(e.last_edition?' · последний раз: '+e.last_edition:''));c.append(wl);
   const m=el('div','meta');
   const pill=el('span','pill');paintPill(pill,t.status);m.append(pill);
   if(e.isNew)m.append(el('span','tag new','Новое'));
@@ -760,6 +785,13 @@ function card(e){
   ft.append(acts);
   c.append(ft);return c;
 }
+const addM=n=>{const d=new Date(TODAY);d.setUTCMonth(d.getUTCMonth()+n);return d.toISOString().slice(0,10)};
+const todayIso=()=>new Date(TODAY).toISOString().slice(0,10);
+const RANGES={m3:()=>[todayIso(),addM(3)],m6:()=>[todayIso(),addM(6)],spring:()=>['2027-03-01','2027-05-31'],summer:()=>['2027-06-01','2027-08-31'],autumn:()=>['2027-09-01','2027-11-30'],custom:()=>[state.from||'0000-01-01',state.to||'9999-12-31']};
+function whenOk(e){const w=state.when;if(w==='all')return true;if(w==='real')return e.dated;if(w==='dated')return e.upcoming;
+  if(e.rolling)return true;if(!e.upcoming)return false;const [a,b]=RANGES[w]();return e.sd<=b&&(e.ed||e.sd)>=a}
+const fmtRange=e=>{if(!e.sd)return '';if(!e.ed||e.ed===e.sd)return fmtD(e.sd);const a=new Date(dnum(e.sd)),b=new Date(dnum(e.ed));
+  return a.getUTCMonth()===b.getUTCMonth()&&a.getUTCFullYear()===b.getUTCFullYear()?a.getUTCDate()+'–'+fmtD(e.ed):fmtD(e.sd)+' – '+fmtD(e.ed)};
 const inFirstWindow=e=>{
   if(!((e.rolling)||(e.sd&&!e.past&&e.sd>='2027-03-01'&&e.sd<='2027-05-31')))return false;
   return (e.fitness==='beginner'||e.fitness==='medium')&&e.safety!=='high';
@@ -768,27 +800,32 @@ function render(){
   const q=state.q.trim().toLowerCase();
   let list=CAT.filter(e=>!!Store.rec(e.tid).hidden===state.showHid&&FSETS.every(f=>!state[f].size||state[f].has(e[f]))&&(!q||e.hay.includes(q))
     &&(!state.fav||Store.rec(e.tid).fav)&&(!state.my.size||state.my.has(Store.rec(e.tid).status))
-    &&(!state.isnew||e.isNew)&&(!state.first||inFirstWindow(e))&&(state.budget==null||(e.tripEst!=null&&e.tripEst<=state.budget)));
+    &&whenOk(e)&&(!state.isnew||e.isNew)&&(!state.first||inFirstWindow(e))&&(state.budget==null||(e.tripEst!=null&&e.tripEst<=state.budget)));
   const s=state.sort;
   const dk=e=>{if(!e.dlive)return 1e8;const n=daysTo(e.dlive);return n<0?1e9-n:n};
   const nul=1e9;
+  const dsk=e=>e.upcoming?daysTo(e.sd):e.rolling?5000:9000;
   list.sort(s==='cost'?(a,b)=>(a.cost_usd_per_person??nul)-(b.cost_usd_per_person??nul)
     :s==='trip'?(a,b)=>(a.trip??a.tripEst??nul)-(b.trip??b.tripEst??nul)||a.startScore-b.startScore
     :s==='deadline'?(a,b)=>dk(a)-dk(b)||a.startScore-b.startScore
     :s==='content'?(a,b)=>(b.content_score||0)-(a.content_score||0)
+    :s==='date'?(a,b)=>dsk(a)-dsk(b)||a.startScore-b.startScore
     :s==='name'?(a,b)=>String(a.name).localeCompare(String(b.name))
     :(a,b)=>a.startScore-b.startScore);
   const g=$('#grid');g.textContent='';
   if(!list.length)g.append(el('div','empty',state.fav?'В избранном пока пусто. Отметьте звёздочкой то, что хотите попробовать.':'Под эти фильтры ничего не подошло. Снимите часть фильтров.'));
   list.forEach(e=>g.append(card(e)));
-  $('#count').textContent='Показано '+list.length+' из '+CAT.length;
+  const nd=CAT.filter(e=>!e.dated).length;
+  $('#count').textContent='Показано '+list.length+' из '+CAT.length+(state.when!=='all'&&nd?' · без объявленной даты ещё '+nd+' (выберите «Все, включая без даты»)':'');
 }
 function resetFilters(){
-  FSETS.forEach(f=>state[f].clear());state.my.clear();state.q='';$('#q').value='';state.fav=false;state.isnew=false;state.first=false;state.showHid=false;state.budget=null;$('#budget').value='';
+  FSETS.forEach(f=>state[f].clear());state.my.clear();state.q='';$('#q').value='';state.fav=false;state.isnew=false;state.first=false;state.showHid=false;state.budget=null;$('#budget').value='';state.when='real';$('#when').value='real';$('#period').hidden=true;
   ['onlyfav','onlynew','firstev','showhid'].forEach(i=>$('#'+i).setAttribute('aria-pressed','false'));
   $$('.frow .chip').forEach(b=>b.setAttribute('aria-pressed','false'));
 }
 $('#q').oninput=e=>{state.q=e.target.value;render()};
+$('#when').onchange=e=>{state.when=e.target.value;$('#period').hidden=state.when!=='custom';render()};
+$('#pfrom').onchange=e=>{state.from=e.target.value||null;render()};$('#pto').onchange=e=>{state.to=e.target.value||null;render()};
 $('#sort').onchange=e=>{state.sort=e.target.value;render()};
 [['showhid','showHid'],['onlyfav','fav'],['onlynew','isnew'],['firstev','first']].forEach(([id,k])=>{$('#'+id).onclick=e=>{state[k]=!state[k];e.currentTarget.setAttribute('aria-pressed',state[k]);render()}});
 $('#budget').oninput=e=>{const v=parseFloat(e.target.value);state.budget=isFinite(v)&&v>=0?v:null;render()};
