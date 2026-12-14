@@ -16,7 +16,7 @@
 "followers": "unknown",
 "language": "English",
 "what_they_do": "Tribal Rites Adventure Retreat (Yucatán). 6 дней / 5 ночей: приключенческий ретрит в джунглях Юкатана с ритуалами и челленджами для уверенности в себе. Набор по заявке (анкета «Adventure application»); организатор также зовёт на экспедиции Jungle + Tribe. Цена и точный состав программы на сайте не указаны.",
-"lesson": "Заполнить анкету «Begin My Application» на apply.fearlessandfar.com (4 шага, ~90 секунд), команда свяжется сама. · unknown (цена на сайте не указана, уточнять после заявки) · Март 2027 (точных дат нет)",
+"lesson": "Заполнить анкету «Begin My Application» на apply.fearlessandfar.com (4 шага, ~90 секунд), команда свяжется сама. · unknown (цена на сайте не указана, уточнять после заявки) · Март 2027 (на сайте только месяц, дни не объявлены); набор по заявке открыт",
 "apply_url": "https://apply.fearlessandfar.com/submit-3224"
 },
 {
@@ -56,8 +56,8 @@
 "followers": "unknown (на сайте не указано)",
 "language": "Русский",
 "what_they_do": "Авторский трек в Непале (10 дней). 10-дневный авторский трек в Непале с Таней Шараповой, группа 6-12 человек. Программа и маршрут описаны на сайте; цена «от». Снимать для канала организатор не заявляет.",
-"lesson": "Через страницу контактов, Telegram или WhatsApp (ссылки на сайте). · от €2 650 с человека · 25 апреля - 4 мая 2027",
-"apply_url": "https://nepalimsya.com/ru/tours/"
+"lesson": "Страница тура, бронь через WhatsApp/Telegram/email организатора; группа до 10 человек; наличие мест на сайте не указано. · от €2 650 с человека · 25 апреля - 4 мая 2027",
+"apply_url": "https://nepalimsya.com/ru/tours/nepal/"
 },
 {
 "name": "Таня Шарапова (nepalimsya)",
@@ -66,8 +66,8 @@
 "followers": "unknown (на сайте не указано)",
 "language": "Русский",
 "what_they_do": "Авторский трек в Бутане (долина Лая). 8 дней / 7 ночей: трек в долину Лая в Бутане, группа 6-10 человек. Авторский формат с местными партнёрами. Уровень сложности на сайте не указан.",
-"lesson": "Через страницу контактов, Telegram или WhatsApp (ссылки на сайте). · от €3 700 с человека · 1-8 мая 2027",
-"apply_url": "https://nepalimsya.com/ru/tours/"
+"lesson": "Страница тура, бронь через WhatsApp/Telegram/email организатора; группа до 10 человек; наличие мест на сайте не указано. · от €3 700 с человека · 1-8 мая 2027",
+"apply_url": "https://nepalimsya.com/ru/tours/bhutan/"
 },
 {
 "name": "Таня Шарапова (nepalimsya)",
@@ -86,8 +86,8 @@
 "followers": "unknown",
 "language": "English",
 "what_they_do": "Deep Week Bali 2027 (Freediving Family + Alexey Molchanov). Недельный фридайвинг-фестиваль: курсы Molchanovs (Wave 1-4), мастер-классы, йога, медитация. Alexey Molchanov заявлен гостем 2027. Подходит и новичкам, и инструкторам; рядом с Малайзией.",
-"lesson": "Запись на freedivingfamily.as.me/bali24 (ссылка со страницы события). · AU$1 590 early bird до 6.02.2027, затем AU$1 690 (~US$1 120 / 1 190); без жилья, питания и аренды снаряжения · 3-10 апреля 2027",
-"apply_url": "https://hexahedron-nonagon-ynby.squarespace.com/deep-week-bali"
+"lesson": "Запись через Acuity (freedivingfamily.as.me/bali24), ссылка на странице события; депозит AU$500 невозвратный. Число свободных мест не указано, жильё в Blue Earth Village - 8 номеров. · AU$1 590 early bird до 6.02.2027, затем AU$1 690 (~US$1 120 / 1 190); без жилья, питания и аренды снаряжения · 3-10 апреля 2027",
+"apply_url": "https://www.freedivingfamily.com/deep-week-bali"
 },
 {
 "name": "Adam Stern (Freediving Family)",
@@ -95,9 +95,9 @@
 "platform": "YouTube (@AdamFreediver)",
 "followers": "unknown",
 "language": "English",
-"what_they_do": "Deep Week Thailand 2027. Фридайвинг-фестиваль Freediving Family в Таиланде: в списке 2027 событий, но даты и цена на найденных страницах не опубликованы. Прошлые Deep Week в Пхукете собирали участников из 35 стран и распродавались за 5 дней.",
-"lesson": "Следить за freedivingfamily.com и писать организатору. · 2027, даты не найдены",
-"apply_url": "https://www.freedivingfamily.com/"
+"what_they_do": "Deep Week Thailand 2027. Фридайвинг-фестиваль Freediving Family в Пхукете: курсы Molchanovs, мастер-классы, йога и медитация, 13-20 ноября 2027. Цена включает дайвинг и лодки.",
+"lesson": "Запись через Acuity (ссылка на странице события), депозит AU$500; число свободных мест не указано. · AU$1 590 (super early bird, 27.11.2026-23.07.2027), AU$1 690 с 24.07, AU$1 790 с 18.09; без жилья, питания, снаряжения, визы · 13-20 ноября 2027",
+"apply_url": "https://freedivingfamily.as.me/?appointmentType=100892408"
 },
 {
 "name": "Ray Mears (Woodlore)",
@@ -105,9 +105,9 @@
 "platform": "сайт / YouTube / ТВ",
 "followers": "unknown",
 "language": "English",
-"what_they_do": "Arctic Bushcraft in the Northern Forest with Ray Mears. 11-дневная зимняя экспедиция Woodlore под руководством Ray Mears (известный британский буш-крафтер, ТВ-ведущий): шалаши, огонь, тропление и выживание в арктическом лесу. Статус мест противоречив: на одной странице sold out, на другой 14 мест.",
-"lesson": "Бронь на странице курса; уточнить наличие мест (sold out vs 14 мест). · £5 645 с человека (~US$7 100) · 19-29 января 2027",
-"apply_url": "https://www.raymears.com/Bushcraft_Courses/Course_Booking.cfm/id/1139"
+"what_they_do": "Arctic Bushcraft in the Northern Forest with Ray Mears. 10-дневная зимняя экспедиция Woodlore под руководством Ray Mears (известный британский буш-крафтер, ТВ-ведущий) в финской Лапландии: шалаши, огонь, подлёдная рыбалка, ночёвки на морозе до -40. Предыдущего опыта не требуется. На странице курса «Limited availability: 5 spaces left».",
+"lesson": "Кнопка «Book your slot» на странице курса Woodlore; 14.12.2026 осталось 5 мест. · £5 645 с человека (~US$7 100) · 20-30 января 2027",
+"apply_url": "https://raymears.com/products/arctic-bushcraft-in-the-northern-forest-with-ray-mears"
 },
 {
 "name": "Bear Grylls",
@@ -126,7 +126,7 @@
 "followers": "unknown",
 "language": "English",
 "what_they_do": "Andrew Skurka Adventures - 2027 Guided Trips. Гид-группы по бэкпекингу с National Geographic-авторитетом Andrew Skurka: Fundamentals, Adventures, Expeditions, плюс 9-недельный онлайн-курс планирования. С 2011 года - 332 поездки, 2 718 клиентов. Окно заявок на 2027 открыто 7-20 декабря 2026.",
-"lesson": "Анкета заявки с оплатой application fee на сайте. · unknown (прайс в Google Sheet); +15% сбор для Калифорнии; чаевые гидам 15-20% · Апр-май (Utah), июнь-июль (Alaska), июль-авг (Sierra), сент. (Yellowstone) 2027",
+"lesson": "Анкета заявки + оплата Application Fee (зачисляется в стоимость поездки; сумма на странице не указана; скидки не более $200). · unknown (прайс в Google Sheet); +15% сбор для Калифорнии; чаевые гидам 15-20% · Апр-май (Utah), июнь-июль (Alaska), июль-авг (Sierra), сент. (Yellowstone) 2027; точные даты в Google Sheet «Schedule»; итерация 2 расписания в середине января",
 "apply_url": "https://andrewskurka.com/guided-trips"
 },
 {
@@ -146,7 +146,7 @@
 "followers": "unknown",
 "language": "English",
 "what_they_do": "Ride Africa with Charley Boorman and Billy Biketruck. ~5 000 км за ~18 дней по четырём странам на BMW 1200/800 с Charley Boorman и Billy Biketruck. Даты сентябрь/октябрь 2027 не подтверждены. Зарегистрировать интерес можно по email.",
-"lesson": "Написать на billy@charleyboorman.com; сайт обещал онлайн-депозит. · Сентябрь/октябрь 2027 (даты не подтверждены)",
+"lesson": "Написать на billy@charleyboorman.com; сайт обещал онлайн-депозит. · Даты не подтверждены; на 14.12.2026 регистрация только интереса по email, бронь не открыта",
 "apply_url": "https://www.charleyboorman.com/news/"
 },
 {
@@ -156,7 +156,7 @@
 "followers": "unknown",
 "language": "Русский / English",
 "what_they_do": "Mzungu Expeditions: авторские экспедиции 2027. Российская компания авторских экспедиций (2009-2026 в подвале): Папуа-Новая Гвинея, Сокотра, Тува, Тибет, Центральная Индонезия, Бутан, Шпицберген и другие. Расписание на 2027 опубликовано помесячно, часть маршрутов «в разработке».",
-"lesson": "Страница «Contact Us»; email kolbov@yandex.ru. · unknown (цены на странице нет) · Круглый год, см. программу 2027",
+"lesson": "Страница «Contact Us»; email kolbov@yandex.ru. · unknown (цены на странице нет) · Расписание 2027 по месяцам на сайте (даты по каждому маршруту); часть маршрутов «pre-booking»; цен на странице нет",
 "apply_url": "https://www.mzunguexpeditions.com/2027_h1_en"
 },
 {
@@ -168,5 +168,15 @@
 "what_they_do": "Molchanovs Freediving: курсы Wave 1-4 (инструкторская сеть). Образовательная система Molchanovs: онлайн-курс, Beginner/Advanced/Master/Competitive. Основатель Alexey Molchanov. Расписание у инструкторов в разных странах; удобно взять курс рядом с Малайзией.",
 "lesson": "Найти инструктора на странице Find an Instructor. · от $150 (breathwork онлайн); очные курсы - у инструкторов · По инструкторам, rolling",
 "apply_url": "https://www.molchanovs.com/"
+},
+{
+"name": "Эльнар и Михаил (Mishka.Travel)",
+"url": "https://t.me/mishkatravel",
+"platform": "Telegram (@mishkatravel) / Instagram (@mishka.travel) / блог mishka.travel",
+"followers": "unknown",
+"language": "Русский",
+"what_they_do": "Mishka.Travel: Камчатка, лето 2027 (мини-группа до 12 человек). Блогер-путешественник Mishka.Travel (Telegram-канал и блог о самостоятельных путешествиях) сам организует авторские экспедиции мини-группами до 12 человек. Лето 2027: два варианта по Камчатке - «Юг» (вулканы, киты и косатки, SUP) и «Север» (рафтинг, лавовое поле, восхождение на Плоский Толбачик, глэмпинг). Даты пока «скоро анонс», открыта предзапись; в 2026 группы на Камчатку и в Кыргызстан (озеро Кёль-Суу, 12 мест, 1 990 евро) уже проходили.",
+"lesson": "Кнопка «Забронировать место» на странице тура, выбрать «лето 2027 (скоро анонс)»; предоплата 70 000 руб. Контакты: Telegram @mishatravel, exp@mishka.travel. · «Юг» 255 000 руб., «Север» 274 000 руб. с человека; перелёт из Москвы не входит (от ~26 000 руб.) · Лето 2027, даты не анонсированы",
+"apply_url": "https://go.mishka.travel/kamchatka"
 }
 ]
