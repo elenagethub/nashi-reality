@@ -3168,6 +3168,8 @@
 "languages": "английский",
 "lang_note": "Международный оператор Large Minority, всё на английском, участники из многих стран.",
 "region": "ЮВА",
+"img": "img/sea-large-minority-tuk-tuk-shorts-cambodia.jpg",
+"img_page": "https://www.largeminority.travel/cambodia-tuk-tuk-adventure",
 "video": "soZPb65EpcY"
 },
 {
@@ -3227,6 +3229,8 @@
 "date_status": "expected",
 "last_edition": "2026-09",
 "region": "ЮВА",
+"img": "img/sea-caft-cambodia-tuk-tuk-adventure.jpg",
+"img_page": "https://www.largeminority.travel/cambodia-tuk-tuk-adventure",
 "video": "C39HhPvMW0o"
 },
 {
@@ -3650,6 +3654,8 @@
 "access_note": "Ограничений по гражданству в FAQ нет; въезд в Сингапур по правилам ICA.",
 "lang_note": "Страницы и правила на английском; язык брифинга не указан.",
 "region": "ЮВА",
+"img": "img/sea-redline-fitness-games-singapore.jpg",
+"img_page": "https://www.redlinefitnessgames.com/",
 "video": "10aXcs3zvqs"
 },
 {
@@ -3702,6 +3708,8 @@
 "access_note": "Ограничений по гражданству не найдено, въезд простой.",
 "lang_note": "Сайт и правила на английском; язык брифинга не указан.",
 "region": "Малайзия",
+"img": "img/sea-redline-fitness-games-kuala-lumpur-2027.jpg",
+"img_page": "https://www.redlinefitnessgames.com/kuala-lumpur",
 "video": "10aXcs3zvqs"
 },
 {
@@ -6593,8 +6601,7 @@
 "lang_note": "Принимают иностранцев, английский базовый.",
 "region": "Азия",
 "img": "img/china_training-cvn-kalari-kalaripayattu-kerala.jpg",
-"img_page": "https://www.keralatourism.org/kalaripayattu/kalari-groups/madhava-matam-cvn-kalari",
-"video": "lS34qEpl83o"
+"img_page": "https://www.keralatourism.org/kalaripayattu/kalari-groups/madhava-matam-cvn-kalari"
 },
 {
 "id": "china_training-everest-marathon-tenzing-hillary",
@@ -7593,8 +7600,7 @@
 "lang_note": "Русскоязычное событие или шоу, регистрация и информация на русском.",
 "date_status": "expected",
 "last_edition": "2026-06",
-"region": "Россия и СНГ",
-"video": "uqpuRulRxM4"
+"region": "Россия и СНГ"
 },
 {
 "id": "russia-volchitsa-bazovyi-zima",
