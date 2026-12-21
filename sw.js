@@ -1,5 +1,5 @@
 // Офлайн-режим: оболочка из кэша с фоновым обновлением, данные — сначала из сети.
-const CACHE = 'nr-202612210930';
+const CACHE = 'nr-202612211000';
 const SHELL = ['./', 'index.html', 'logo.svg', 'icon-192.png', 'icon-512.png', 'icon-180.png', 'manifest.webmanifest',
   'data/events.json', 'data/gear.json', 'data/creators.json',
   'content/plan.html', 'content/blind.html', 'content/shotlist.html', 'content/gear-intro.html', 'content/creators-intro.html'];
@@ -8,6 +8,7 @@ self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Pr
 self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (url.origin !== location.origin && !/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) return; // синхронизация и прочее чужое — мимо кэша
   if (url.origin !== location.origin) {
     e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res; }).catch(() => hit)));
     return;

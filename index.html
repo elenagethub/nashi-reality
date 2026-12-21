@@ -410,7 +410,7 @@ details.fmore > .fbody{display:flex;flex-direction:column;gap:10px;padding-top:6
     <div class="appbar">
       <button class="appbtn" id="btn-install" type="button">Установить приложение</button>
       <button class="appbtn ghost" id="btn-share" type="button">Поделиться</button>
-      <button class="appbtn ghost" id="btn-xfer" type="button">Перенести на другое устройство</button>
+      <button class="appbtn ghost" id="btn-xfer" type="button">Синхронизация</button>
       <div class="sync wait" id="sync" role="status" aria-live="polite"><i></i><span>Подключаем синхронизацию…</span></div>
     </div>
     <div class="howto" id="howto" hidden role="dialog" aria-label="Как установить">
@@ -419,6 +419,22 @@ details.fmore > .fbody{display:flex;flex-direction:column;gap:10px;padding-top:6
       <b>Android и компьютер (Chrome)</b>
       <ol><li>Меню браузера ⋮ → «Установить приложение» или «Добавить на главный экран».</li></ol>
       <button class="appbtn ghost" id="howto-close" type="button">Понятно</button>
+    </div>
+    <div class="howto" id="syncbox" hidden role="dialog" aria-label="Синхронизация">
+      <div id="sync-off">
+        <b>Синхронизация между устройствами</b>
+        <p style="margin:6px 0 12px">«Нравится», заявки, заметки, анкета и снаряжение будут одинаковыми на телефоне, iPad и у мужа. Данные шифруются на устройстве.</p>
+        <button class="appbtn" id="pair-new" type="button">Включить на этом устройстве</button>
+        <p style="margin:14px 0 6px">Уже включали на другом устройстве? Введите код пары:</p>
+        <input id="pair-in" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" style="width:100%;font:inherit;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="appbtn ghost" id="pair-join" type="button">Подключить</button><button class="appbtn ghost" id="sync-close1" type="button">Закрыть</button></div>
+      </div>
+      <div id="sync-on" hidden>
+        <b>Синхронизация включена</b>
+        <p style="margin:6px 0 4px">Код пары (никому, кроме мужа, не показывайте):</p>
+        <p id="pair-code" style="margin:0 0 12px;font-weight:700;letter-spacing:.06em;user-select:all;overflow-wrap:anywhere"></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="appbtn" id="pair-share" type="button">Подключить другое устройство</button><button class="appbtn ghost" id="pair-off" type="button">Отключить здесь</button><button class="appbtn ghost" id="sync-close2" type="button">Закрыть</button></div>
+      </div>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   </div>
@@ -659,7 +675,7 @@ const Store=(function(){
   load();
   return {
     S,rec:id=>S.tracker[id]||EMPTY,onChange:f=>subs.push(f),connect,
-    exportState(){const t={};Object.keys(S.tracker).forEach(k=>{const r=S.tracker[k];if(r.fav||r.hidden||r.status||r.note)t[k]=[r.status,r.note,r.fav?1:0,r.hidden?1:0,r.updated]});return {v:1,t,g:[...S.gear],p:S.profile}},
+    exportState(){const t={};Object.keys(S.tracker).forEach(k=>{const r=S.tracker[k];if(r.fav||r.hidden||r.status||r.note||r.updated)t[k]=[r.status,r.note,r.fav?1:0,r.hidden?1:0,r.updated]});return {v:1,t,g:[...S.gear],p:S.profile}},
     importState(o){let n=0;if(!o||typeof o!=='object')return 0;
       const t=o.t&&typeof o.t==='object'?o.t:{};Object.keys(t).forEach(k=>{const a=t[k];if(!Array.isArray(a))return;const id=sid(k);
         const r=normRec({status:a[0],note:a[1],fav:a[2]===1,hidden:a[3]===1,updated:a[4]});const curr=S.tracker[id];
@@ -1120,7 +1136,9 @@ Promise.all([j('data/events.json'),j('data/gear.json'),j('data/creators.json')])
   GEAR=Array.isArray(gear)?gear:[];renderGear();renderCreators(Array.isArray(cr)?cr:[]);
   renderViews();
 });
-window.__rsSync={exp:()=>Store.exportState(),imp:o=>Store.importState(o)};
+window.__rsSync={exp:()=>Store.exportState(),imp:o=>Store.importState(o),onChange:f=>Store.onChange(f),
+  setGearAll(l){const w=new Set((Array.isArray(l)?l:[]).map(sid));[...new Set([...Store.S.gear,...w])].forEach(id=>Store.setGear(id,w.has(id)))},
+  setProfileAll(p){p=p&&typeof p==='object'?p:{};[...new Set([...Object.keys(Store.S.profile),...Object.keys(p).map(sid)])].forEach(k=>Store.setProfile(k,typeof p[k]==='string'?p[k]:''))}};
 })();
 
 
@@ -1144,16 +1162,61 @@ $('howto-close').onclick=()=>{how.hidden=true};
 bs.onclick=async()=>{const url=location.origin+location.pathname;const data={title:'Наши реалити',text:'Шоу, гонки и приключения для пары 40+',url};
   try{if(navigator.share){await navigator.share(data);return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url);toast('Ссылка скопирована')}catch(e){toast(url)}};
-const b64e=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-const b64d=t=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
-$('btn-xfer').onclick=async()=>{let st=window.__rsSync.exp();let code=b64e(st);let cut=false;if(code.length>6000){st=Object.assign({},st,{p:{}});code=b64e(st);cut=true}
-  const url=location.origin+location.pathname+'#sync='+code;
-  try{if(navigator.share){await navigator.share({title:'Наши реалити: мои отметки',text:'Открой на другом устройстве, отметки добавятся',url});return}}catch(e){if(e&&e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(url);toast(cut?'Ссылка скопирована (без анкеты: она слишком длинная)':'Ссылка скопирована. Откройте её на другом устройстве')}catch(e){toast('Не удалось скопировать ссылку')}};
-function takeSync(){const m=/^#sync=([A-Za-z0-9_-]+)$/.exec(location.hash);if(!m)return;let n=0,ok=true;try{n=window.__rsSync.imp(b64d(m[1]))}catch(e){ok=false}
+const u8b=u=>{let r='';for(let i=0;i<u.length;i+=8192)r+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(r).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const bu8=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const b64d=t=>JSON.parse(new TextDecoder().decode(bu8(t)));
+const R=window.__rsSync,LS=localStorage,API='https://nashi-reality-sync.elenburtseva.workers.dev/s/';
+const lget=k=>{try{return LS.getItem(k)}catch(e){return null}},lset=(k,v)=>{try{v==null?LS.removeItem(k):LS.setItem(k,v)}catch(e){}};
+let code=lget('rs.pair')||'',room='',key=null,busy=false,again=false,applying=false,tmr=null;
+const chip=(on,txt)=>{const b=$('sync');if(!b)return;b.className='sync '+(on?'on':'local');b.lastChild.textContent=txt};
+const canon=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v);
+const normCode=t=>String(t||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const fmtCode=c=>c.replace(/(.{4})(?=.)/g,'$1-');
+async function setup(){room='';key=null;if(!code||!(window.crypto&&crypto.subtle))return;const te=new TextEncoder();
+  room=[...new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode('room:'+code)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  const base=await crypto.subtle.importKey('raw',te.encode(code),'PBKDF2',false,['deriveKey']);
+  key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:te.encode('nashi-reality-v1'),iterations:100000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function enc(o){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(o))));const u=new Uint8Array(12+ct.length);u.set(iv);u.set(ct,12);return u8b(u)}
+async function dec(t){const u=bu8(t);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},key,u.subarray(12))))}
+const sect=(L,n)=>n==='g'?canon([...L.g].sort()):canon(L.p);
+function stamp(L){['g','p'].forEach(n=>{const cur=sect(L,n);if(lget('rs.h'+n)!==cur){lset('rs.h'+n,cur);lset('rs.ts'+n,String(Date.now()))}})}
+const ts=n=>Number(lget('rs.ts'+n))||0;
+async function syncNow(){if(!code)return;if(busy){again=true;return}busy=true;
+  try{if(!key)await setup();if(!key)throw 0;
+    const res=await fetch(API+room+'?t='+Date.now(),{cache:'no-store'});if(!res.ok)throw 0;const j=await res.json();const Rm=j&&j.data?await dec(j.data):null;
+    let L=R.exp();const first=lget('rs.synced')!==room;
+    if(Rm){applying=true;try{
+      if(first){R.imp(Rm)}
+      else{stamp(L);if((Rm.gts||0)>ts('g')){R.setGearAll(Rm.g);lset('rs.tsg',String(Rm.gts));lset('rs.hg',sect(R.exp(),'g'))}
+        if((Rm.pts||0)>ts('p')){R.setProfileAll(Rm.p);lset('rs.tsp',String(Rm.pts));lset('rs.hp',sect(R.exp(),'p'))}
+        R.imp({t:Rm.t})}
+      }finally{applying=false}L=R.exp()}
+    if(first){lset('rs.hg',sect(L,'g'));lset('rs.hp',sect(L,'p'));lset('rs.tsg',String(Date.now()));lset('rs.tsp',String(Date.now()));lset('rs.synced',room)}else stamp(L);
+    const out={v:1,t:L.t,g:[...L.g].sort(),p:L.p,gts:ts('g'),pts:ts('p')};
+    if(!Rm||canon(out)!==canon({v:1,t:Rm.t||{},g:[...(Rm.g||[])].sort(),p:Rm.p||{},gts:Rm.gts||0,pts:Rm.pts||0})){
+      const put=await fetch(API+room,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({data:await enc(out)})});if(!put.ok)throw 0}
+    chip(true,'Синхронизация включена');
+  }catch(e){chip(false,navigator.onLine===false?'Нет сети: сохранено на устройстве':'Синхронизация недоступна, сохранено на устройстве')}
+  busy=false;if(again){again=false;later(1500)}}
+const later=ms=>{clearTimeout(tmr);tmr=setTimeout(syncNow,ms)};
+R.onChange(()=>{if(!applying&&code)later(2000)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()});addEventListener('online',syncNow);
+setInterval(()=>{if(!document.hidden)syncNow()},30000);
+function paint(){$('sync-off').hidden=!!code;$('sync-on').hidden=!code;$('pair-code').textContent=code?fmtCode(code):'';if(!code)chip(false,'Сохраняется только на этом устройстве')}
+async function usePair(c){code=c;lset('rs.pair',c);lset('rs.synced',null);await setup();paint();await syncNow()}
+const sb=$('syncbox');$('btn-xfer').onclick=()=>{sb.hidden=!sb.hidden;paint()};$('sync-close1').onclick=$('sync-close2').onclick=()=>{sb.hidden=true};
+$('pair-new').onclick=async()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const r=crypto.getRandomValues(new Uint8Array(20));await usePair([...r].map(x=>A[x%32]).join(''));toast('Синхронизация включена. Теперь подключите второе устройство')};
+$('pair-join').onclick=async()=>{const c=normCode($('pair-in').value);if(c.length<16){toast('Код слишком короткий');return}await usePair(c);toast('Устройство подключено')};
+$('pair-off').onclick=()=>{code='';key=null;room='';lset('rs.pair',null);lset('rs.synced',null);paint();toast('Синхронизация на этом устройстве отключена')};
+$('pair-share').onclick=async()=>{const url=location.origin+location.pathname+'#pair='+code;
+  try{if(navigator.share){await navigator.share({title:'Наши реалити: подключить устройство',text:'Открой эту ссылку на втором устройстве',url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(url);toast('Ссылка скопирована. Откройте её на втором устройстве')}catch(e){toast('Введите на втором устройстве код пары')}};
+async function takeHash(){let m=/^#pair=([A-Za-z0-9-]+)$/.exec(location.hash);
+  if(m){history.replaceState(null,'',location.pathname+'#likes');dispatchEvent(new HashChangeEvent('hashchange'));const c=normCode(m[1]);if(c.length>=16){await usePair(c);toast('Устройство подключено к синхронизации')}return}
+  m=/^#sync=([A-Za-z0-9_-]+)$/.exec(location.hash);if(!m)return;let n=0,ok=true;try{n=R.imp(b64d(m[1]))}catch(e){ok=false}
   history.replaceState(null,'',location.pathname+'#likes');dispatchEvent(new HashChangeEvent('hashchange'));
   toast(ok?(n?'Перенесено отметок: '+n:'Здесь уже всё актуально'):'Ссылка переноса повреждена')}
-takeSync();addEventListener('hashchange',takeSync);
+paint();takeHash();addEventListener('hashchange',takeHash);if(code)syncNow();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!(window.claude&&window.claude.use)){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 })();
 </script>
