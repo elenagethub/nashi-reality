@@ -340,6 +340,8 @@ input[type=date]{font:inherit;color:var(--ink);background:var(--bg);border:1px s
 .card .fav{font-size:13.5px;font-weight:600;white-space:nowrap;flex:none;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
 .card .fav[aria-pressed="true"]{background:#fde8ea;border-color:#f3b9c0;color:#c2334a}
 #likes-n{font-weight:700;color:#c2334a}
+.tag.elite{background:#f6e7c1;color:#7a5a12;font-weight:700}
+#elite-n{font-weight:700;color:var(--gold)}
 
 /* телефон и планшет */
 .tag{white-space:normal;overflow-wrap:anywhere;max-width:100%}
@@ -394,6 +396,7 @@ details.fmore > .fbody{display:flex;flex-direction:column;gap:10px;padding-top:6
     <div class="appbar">
       <button class="appbtn" id="btn-install" type="button">Установить приложение</button>
       <button class="appbtn ghost" id="btn-share" type="button">Поделиться</button>
+      <button class="appbtn ghost" id="btn-xfer" type="button">Перенести на другое устройство</button>
       <div class="sync wait" id="sync" role="status" aria-live="polite"><i></i><span>Подключаем синхронизацию…</span></div>
     </div>
     <div class="howto" id="howto" hidden role="dialog" aria-label="Как установить">
@@ -410,6 +413,7 @@ details.fmore > .fbody{display:flex;flex-direction:column;gap:10px;padding-top:6
 <nav class="tabs" aria-label="Разделы"><div class="wrap">
   <a href="#catalog">Каталог</a>
   <a href="#likes">♥ Нравится<span id="likes-n"></span></a>
+  <a href="#elite">Элитные<span id="elite-n"></span></a>
   <a href="#my">Мои заявки</a>
   <a href="#calendar">Календарь</a>
   <a href="#archive">Архив</a>
@@ -439,6 +443,7 @@ details.fmore > .fbody{display:flex;flex-direction:column;gap:10px;padding-top:6
       </label>
       <button class="chip" id="onlyfav" aria-pressed="false">♥ Нравится</button>
       <button class="chip" id="showhid" aria-pressed="false">Скрытые (0)</button>
+      <button class="chip" id="onlyisl" aria-pressed="false">🏝 Острова</button>
       <button class="chip" id="onlynew" aria-pressed="false">Новые за 2 недели</button>
       <label>Когда
         <select id="when">
@@ -481,6 +486,12 @@ details.fmore > .fbody{display:flex;flex-direction:column;gap:10px;padding-top:6
   <h2 style="margin-top:8px">Нравится</h2>
   <p class="muted" style="margin:0 0 14px">Только то, что вы отметили сердечком. Чтобы убрать из подборки, нажмите на сердечко ещё раз.</p>
   <div class="grid" id="likes-grid"></div>
+</section>
+
+<section class="view" id="v-elite">
+  <h2 style="margin-top:8px">Элитные</h2>
+  <p class="muted" style="margin:0 0 14px">Премиальные и престижные форматы: от $3 000 с человека или от $8 000 на поездку вдвоём, либо с отбором участников. В общем каталоге их нет, чтобы не мешали выбирать первый ивент.</p>
+  <div class="grid" id="elite-grid"></div>
 </section>
 
 <section class="view" id="v-my">
@@ -632,6 +643,14 @@ const Store=(function(){
   load();
   return {
     S,rec:id=>S.tracker[id]||EMPTY,onChange:f=>subs.push(f),connect,
+    exportState(){const t={};Object.keys(S.tracker).forEach(k=>{const r=S.tracker[k];if(r.fav||r.hidden||r.status||r.note)t[k]=[r.status,r.note,r.fav?1:0,r.hidden?1:0,r.updated]});return {v:1,t,g:[...S.gear],p:S.profile}},
+    importState(o){let n=0;if(!o||typeof o!=='object')return 0;
+      const t=o.t&&typeof o.t==='object'?o.t:{};Object.keys(t).forEach(k=>{const a=t[k];if(!Array.isArray(a))return;const id=sid(k);
+        const r=normRec({status:a[0],note:a[1],fav:a[2]===1,hidden:a[3]===1,updated:a[4]});const curr=S.tracker[id];
+        if(!curr||r.updated>curr.updated){S.tracker[id]=r;write('tracker/'+id);n++}});
+      if(Array.isArray(o.g))o.g.forEach(x=>{const id=sid(x);if(!S.gear.has(id)){S.gear.add(id);write('gear/'+id);n++}});
+      const p=o.p&&typeof o.p==='object'?o.p:{};Object.keys(p).forEach(k=>{const id=sid(k);if(typeof p[k]==='string'&&p[k]&&!S.profile[id]){S.profile[id]=p[k].slice(0,5000);write('profile/'+id);n++}});
+      persist();emit('remote');return n},
     setTrack(id,patch){
       const cur=S.tracker[id]||EMPTY;const next=Object.assign({},cur,patch);
       if(next.status===cur.status&&next.note===cur.note&&next.fav===cur.fav&&next.hidden===cur.hidden)return;
@@ -643,7 +662,7 @@ const Store=(function(){
 })();
 
 /* ---------- routing ---------- */
-const VIEWS=['catalog','likes','my','calendar','archive','plan','gear','shotlist','profile','creators','blind-spots'];
+const VIEWS=['catalog','likes','elite','my','calendar','archive','plan','gear','shotlist','profile','creators','blind-spots'];
 let cur='catalog';
 function route(){
   const h=(location.hash||'').slice(1);cur=VIEWS.includes(h)?h:'catalog';
@@ -661,7 +680,11 @@ function likesCount(){const n=likedList().length;const b=$('#likes-n');if(b)b.te
 function renderLikes(){const g=$('#likes-grid');g.textContent='';const l=likedList().sort((a,b)=>(a.upcoming?daysTo(a.sd):a.rolling?5000:9000)-(b.upcoming?daysTo(b.sd):b.rolling?5000:9000));
   if(!l.length)g.append(el('div','empty','Подборка пока пустая. В каталоге нажмите «♡ Нравится» на карточке, и она появится здесь.'));
   l.forEach(e=>g.append(card(e)));likesCount()}
-function renderViews(){likesCount();if(cur==='likes')renderLikes();else if(cur==='my')renderMy();else if(cur==='calendar')renderCal();else if(cur==='archive')renderArch()}
+const byDate=(a,b)=>(a.upcoming?daysTo(a.sd):a.rolling?5000:9000)-(b.upcoming?daysTo(b.sd):b.rolling?5000:9000);
+function renderElite(){const g=$('#elite-grid');g.textContent='';const l=CAT.filter(e=>e.elite&&!Store.rec(e.tid).hidden).sort(byDate);
+  if(!l.length)g.append(el('div','empty','Элитные варианты появятся после ближайшего обновления.'));l.forEach(e=>g.append(card(e)))}
+function renderViews(){likesCount();const en=$('#elite-n');if(en){const n=CAT.filter(e=>e.elite).length;en.textContent=n?' '+n:''}
+  if(cur==='likes')renderLikes();else if(cur==='elite')renderElite();else if(cur==='my')renderMy();else if(cur==='calendar')renderCal();else if(cur==='archive')renderArch()}
 addEventListener('hashchange',route);
 
 /* ---------- catalog ---------- */
@@ -676,7 +699,7 @@ const L={
 };
 const ORDER={region:['Малайзия','ЮВА','Китай','Азия','Россия и СНГ','Мир'],fitness:['beginner','medium','hard','extreme'],costb:['free','lt100','lt500','gt500','unk'],statusb:['open','conf','rec','watch'],access_ru:['open','visa','unknown'],filming:['tv','organizer_media','self_only']};
 const FSETS=['region','type','costb','fitness','filming','statusb','access_ru'];
-const state={showHid:false,region:new Set(),type:new Set(),costb:new Set(),fitness:new Set(),filming:new Set(),statusb:new Set(),access_ru:new Set(),my:new Set(),q:'',sort:'date',when:'real',from:null,to:null,fav:false,isnew:false,first:false,budget:null};
+const state={showHid:false,region:new Set(),type:new Set(),costb:new Set(),fitness:new Set(),filming:new Set(),statusb:new Set(),access_ru:new Set(),my:new Set(),q:'',sort:'date',isl:false,when:'real',from:null,to:null,fav:false,isnew:false,first:false,budget:null};
 let EV=[],CAT=[];
 
 function projMonth(e){
@@ -702,6 +725,7 @@ function derive(e){
   e.hidden=e.past&&!e.recurring;
   e.upcoming=!e.past&&!!e.sd&&daysTo(e.ed||e.sd)>=0;
   e.dated=e.upcoming||e.rolling;
+  e.elite=e.tier==='elite'||(typeof c==='number'&&c>=3000)||(Number(e.trip_usd_two)>=8000);
   e.proj=e.past&&e.recurring?projMonth(e):null;
   e.dlive=e.past?null:e.dd;
   e.isNew=isoOk(e.added)&&daysTo(e.added)>=-14&&daysTo(e.added)<=0;
@@ -714,6 +738,7 @@ function derive(e){
   const st={open:0,conf:.3,rec:1,watch:2.5}[e.statusb];
   e.startScore=near*1.6+fit+cost+st-(Number(e.content_score)||3)*.6+(e.safety==='high'?3:0)+(e.past?1.5:0);
   e.hay=[e.name,e.country,e.city,e.summary,e.organizer,e.prize].join(' ').toLowerCase();
+  e.isl=e.island===true||/(?<!полу)остров|island|атолл/.test(e.hay);
 }
 function buildChips(){
   $$('.frow[data-f]').forEach(row=>{
@@ -758,7 +783,7 @@ function card(e){
   m.append(el('span','tag '+({open:'st-open',conf:'st-conf',rec:'',watch:'st-unc'}[e.statusb]),L.statusb[e.statusb]));
   m.append(el('span','tag',[e.country,e.city].filter(x=>x&&x!=='разные').join(' · ')));
   m.append(el('span','tag',L.type[e.type]||e.type));
-  if(e.rolling)m.append(el('span','tag','Можно в любое время'));
+  if(e.elite)m.append(el('span','tag elite','Элитное'));if(e.isl)m.append(el('span','tag','Остров'));if(e.rolling)m.append(el('span','tag','Можно в любое время'));
   if(e.filming==='tv')m.append(el('span','tag tv','ТВ'));
   if(e.fit_40plus==='ok'){const k=el('span','tag proj','40+: с оговорками');if(e.fit_note)k.title=String(e.fit_note);m.append(k)}
   if(e.lang_fit==='mixed'){const k=el('span','tag proj','Частично на местном языке');if(e.lang_note)k.title=String(e.lang_note);m.append(k)}
@@ -813,7 +838,8 @@ const inFirstWindow=e=>{
 };
 function render(){
   const q=state.q.trim().toLowerCase();
-  let list=CAT.filter(e=>!!Store.rec(e.tid).hidden===state.showHid&&FSETS.every(f=>!state[f].size||state[f].has(e[f]))&&(!q||e.hay.includes(q))
+  const BASE=CAT.filter(e=>!e.elite);
+  let list=BASE.filter(e=>(!state.isl||e.isl)&&!!Store.rec(e.tid).hidden===state.showHid&&FSETS.every(f=>!state[f].size||state[f].has(e[f]))&&(!q||e.hay.includes(q))
     &&(!state.fav||Store.rec(e.tid).fav)&&(!state.my.size||state.my.has(Store.rec(e.tid).status))
     &&whenOk(e)&&(!state.isnew||e.isNew)&&(!state.first||inFirstWindow(e))&&(state.budget==null||(e.tripEst!=null&&e.tripEst<=state.budget)));
   const s=state.sort;
@@ -830,19 +856,19 @@ function render(){
   const g=$('#grid');g.textContent='';
   if(!list.length)g.append(el('div','empty',state.fav?'В подборке пока пусто. Нажмите «♡ Нравится» на карточке.':'Под эти фильтры ничего не подошло. Снимите часть фильтров.'));
   list.forEach(e=>g.append(card(e)));
-  const nd=CAT.filter(e=>!e.dated).length;
-  $('#count').textContent='Показано '+list.length+' из '+CAT.length+(state.when!=='all'&&nd?' · без объявленной даты ещё '+nd+' (выберите «Все, включая без даты»)':'');
+  const nd=BASE.filter(e=>!e.dated).length;
+  $('#count').textContent='Показано '+list.length+' из '+BASE.length+(state.when!=='all'&&nd?' · без объявленной даты ещё '+nd+' (выберите «Все, включая без даты»)':'');
 }
 function resetFilters(){
-  FSETS.forEach(f=>state[f].clear());state.my.clear();state.q='';$('#q').value='';state.fav=false;state.isnew=false;state.first=false;state.showHid=false;state.budget=null;$('#budget').value='';state.when='real';$('#when').value='real';$('#period').hidden=true;
-  ['onlyfav','onlynew','firstev','showhid'].forEach(i=>$('#'+i).setAttribute('aria-pressed','false'));
+  FSETS.forEach(f=>state[f].clear());state.my.clear();state.q='';$('#q').value='';state.fav=false;state.isl=false;state.isnew=false;state.first=false;state.showHid=false;state.budget=null;$('#budget').value='';state.when='real';$('#when').value='real';$('#period').hidden=true;
+  ['onlyfav','onlyisl','onlynew','firstev','showhid'].forEach(i=>$('#'+i).setAttribute('aria-pressed','false'));
   $$('.frow .chip').forEach(b=>b.setAttribute('aria-pressed','false'));
 }
 $('#q').oninput=e=>{state.q=e.target.value;render()};
 $('#when').onchange=e=>{state.when=e.target.value;$('#period').hidden=state.when!=='custom';render()};
 $('#pfrom').onchange=e=>{state.from=e.target.value||null;render()};$('#pto').onchange=e=>{state.to=e.target.value||null;render()};
 $('#sort').onchange=e=>{state.sort=e.target.value;render()};
-[['showhid','showHid'],['onlyfav','fav'],['onlynew','isnew'],['firstev','first']].forEach(([id,k])=>{$('#'+id).onclick=e=>{state[k]=!state[k];e.currentTarget.setAttribute('aria-pressed',state[k]);render()}});
+[['showhid','showHid'],['onlyisl','isl'],['onlyfav','fav'],['onlynew','isnew'],['firstev','first']].forEach(([id,k])=>{$('#'+id).onclick=e=>{state[k]=!state[k];e.currentTarget.setAttribute('aria-pressed',state[k]);render()}});
 $('#budget').oninput=e=>{const v=parseFloat(e.target.value);state.budget=isFinite(v)&&v>=0?v:null;render()};
 $('#reset').onclick=()=>{resetFilters();render()};
 
@@ -1062,6 +1088,7 @@ Promise.all([j('data/events.json'),j('data/gear.json'),j('data/creators.json')])
   GEAR=Array.isArray(gear)?gear:[];renderGear();renderCreators(Array.isArray(cr)?cr:[]);
   renderViews();
 });
+window.__rsSync={exp:()=>Store.exportState(),imp:o=>Store.importState(o)};
 })();
 
 
@@ -1085,6 +1112,16 @@ $('howto-close').onclick=()=>{how.hidden=true};
 bs.onclick=async()=>{const url=location.origin+location.pathname;const data={title:'Наши реалити',text:'Шоу, гонки и приключения для пары 40+',url};
   try{if(navigator.share){await navigator.share(data);return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url);toast('Ссылка скопирована')}catch(e){toast(url)}};
+const b64e=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=t=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+$('btn-xfer').onclick=async()=>{let st=window.__rsSync.exp();let code=b64e(st);let cut=false;if(code.length>6000){st=Object.assign({},st,{p:{}});code=b64e(st);cut=true}
+  const url=location.origin+location.pathname+'#sync='+code;
+  try{if(navigator.share){await navigator.share({title:'Наши реалити: мои отметки',text:'Открой на другом устройстве, отметки добавятся',url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(url);toast(cut?'Ссылка скопирована (без анкеты: она слишком длинная)':'Ссылка скопирована. Откройте её на другом устройстве')}catch(e){toast('Не удалось скопировать ссылку')}};
+function takeSync(){const m=/^#sync=([A-Za-z0-9_-]+)$/.exec(location.hash);if(!m)return;let n=0,ok=true;try{n=window.__rsSync.imp(b64d(m[1]))}catch(e){ok=false}
+  history.replaceState(null,'',location.pathname+'#likes');dispatchEvent(new HashChangeEvent('hashchange'));
+  toast(ok?(n?'Перенесено отметок: '+n:'Здесь уже всё актуально'):'Ссылка переноса повреждена')}
+takeSync();addEventListener('hashchange',takeSync);
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!(window.claude&&window.claude.use)){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 })();
 </script>
