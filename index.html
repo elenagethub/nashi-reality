@@ -342,6 +342,20 @@ input[type=date]{font:inherit;color:var(--ink);background:var(--bg);border:1px s
 #likes-n{font-weight:700;color:#c2334a}
 .tag.elite{background:#f6e7c1;color:#7a5a12;font-weight:700}
 #elite-n{font-weight:700;color:var(--gold)}
+.cmpbar{margin:0 0 14px}.cmpbar .chip[hidden]{display:none}
+.cmpwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--surface);border-radius:22px;box-shadow:var(--shadow);margin-bottom:20px}.cmpwrap[hidden]{display:none}
+table.cmp{min-width:980px;font-size:14px;background:none}
+table.cmp th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:14px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.cmp td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cmp tr:last-child td{border-bottom:0}
+table.cmp td.cn{min-width:200px;position:sticky;left:0;background:var(--surface);font-weight:600}
+table.cmp td.cn .cs{font-weight:400;color:var(--muted);font-size:12.5px;margin-top:2px}
+table.cmp td.cn .cs,table.cmp td.cc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+table.cmp td.cn{max-width:260px}table.cmp td.cc{max-width:220px;display:table-cell}
+table.cmp td:nth-child(2){min-width:130px}
+table.cmp td.best{color:var(--good);font-weight:700}
+table.cmp a.go{white-space:nowrap}
+#likes-grid[hidden]{display:none}
 
 /* телефон и планшет */
 .tag{white-space:normal;overflow-wrap:anywhere;max-width:100%}
@@ -485,6 +499,8 @@ details.fmore > .fbody{display:flex;flex-direction:column;gap:10px;padding-top:6
 <section class="view" id="v-likes">
   <h2 style="margin-top:8px">Нравится</h2>
   <p class="muted" style="margin:0 0 14px">Только то, что вы отметили сердечком. Чтобы убрать из подборки, нажмите на сердечко ещё раз.</p>
+  <div class="cmpbar"><button class="chip" id="cmp-toggle" aria-pressed="false">Сравнить таблицей</button></div>
+  <div class="cmpwrap" id="cmp" hidden></div>
   <div class="grid" id="likes-grid"></div>
 </section>
 
@@ -679,7 +695,22 @@ const likedList=()=>CAT.filter(e=>Store.rec(e.tid).fav);
 function likesCount(){const n=likedList().length;const b=$('#likes-n');if(b)b.textContent=n?' '+n:''}
 function renderLikes(){const g=$('#likes-grid');g.textContent='';const l=likedList().sort((a,b)=>(a.upcoming?daysTo(a.sd):a.rolling?5000:9000)-(b.upcoming?daysTo(b.sd):b.rolling?5000:9000));
   if(!l.length)g.append(el('div','empty','Подборка пока пустая. В каталоге нажмите «♡ Нравится» на карточке, и она появится здесь.'));
-  l.forEach(e=>g.append(card(e)));likesCount()}
+  l.forEach(e=>g.append(card(e)));likesCount();renderCmp(l)}
+let cmpOn=false;
+function renderCmp(l){const w=$('#cmp'),b=$('#cmp-toggle');b.hidden=l.length<2;w.hidden=!cmpOn||l.length<2;$('#likes-grid').hidden=cmpOn&&l.length>=2;b.setAttribute('aria-pressed',cmpOn);b.textContent=cmpOn?'Показать карточками':'Сравнить таблицей';
+  w.textContent='';if(w.hidden)return;const t=el('table','cmp');const hr=el('tr');['Что','Когда','Цена участия','Поездка на двоих','Въезд','Подготовка','Дедлайн заявки','Съёмка','Риск',''].forEach(x=>hr.append(el('th',null,x)));const th=el('thead');th.append(hr);t.append(th);const tb=el('tbody');
+  const minTrip=Math.min(...l.map(e=>e.tripEst??Infinity));
+  l.forEach(e=>{const tr=el('tr');const n=el('td','cn');const a=el('a',null,e.name);a.href='#catalog';a.onclick=ev=>{ev.preventDefault();cmpOn=false;renderLikes();const c=document.querySelector('#likes-grid #ev-'+e.tid);if(c)c.scrollIntoView({behavior:'smooth',block:'center'})};n.append(a);n.append(el('div','cs',[e.country,e.city].filter(x=>x&&x!=='разные').join(' · ')));tr.append(n);
+    tr.append(el('td',null,e.upcoming?fmtRange(e)+' (через '+daysTo(e.sd)+' дн.)':e.rolling?'В любое время':'Дата не объявлена'));
+    tr.append(el('td','cc',String(e.cost||'—').replace(/^unknown/i,'Цена не указана')));
+    const tt=el('td',e.tripEst!=null&&e.tripEst===minTrip?'best':null,e.tripEst!=null?'≈ $'+Math.round(e.tripEst).toLocaleString('ru-RU')+(e.trip==null?' (без дороги)':''):'—');tr.append(tt);
+    tr.append(el('td',null,L.access_ru[e.access_ru]||'Правила не указаны'));
+    tr.append(el('td',null,L.fitness[e.fitness]||'—'));
+    tr.append(el('td',null,e.dlive?fmtD(e.dlive)+(daysTo(e.dlive)>=0?' (через '+daysTo(e.dlive)+' дн.)':''):(e.apply_deadline&&e.apply_deadline!=='unknown'?String(e.apply_deadline):'—')));
+    tr.append(el('td',null,L.filming[e.filming]||'—'));
+    tr.append(el('td',null,{low_risk:'Низкий',moderate:'Средний',high:'Высокий'}[e.safety]||'—'));
+    const u=safeUrl(e.apply_url)||safeUrl(e.url);const ac=el('td');if(u){const g=el('a','go',e.statusb==='watch'?'Следить':'Заявка');g.href=u;g.target='_blank';g.rel='noopener';ac.append(g)}tr.append(ac);tb.append(tr)});
+  t.append(tb);w.append(t)}
 const byDate=(a,b)=>(a.upcoming?daysTo(a.sd):a.rolling?5000:9000)-(b.upcoming?daysTo(b.sd):b.rolling?5000:9000);
 function renderElite(){const g=$('#elite-grid');g.textContent='';const l=CAT.filter(e=>e.elite&&!Store.rec(e.tid).hidden).sort(byDate);
   if(!l.length)g.append(el('div','empty','Элитные варианты появятся после ближайшего обновления.'));l.forEach(e=>g.append(card(e)))}
@@ -838,7 +869,7 @@ const inFirstWindow=e=>{
 };
 function render(){
   const q=state.q.trim().toLowerCase();
-  const BASE=CAT.filter(e=>!e.elite);
+  const BASE=CAT.filter(e=>!e.elite||(state.isl&&e.isl));
   let list=BASE.filter(e=>(!state.isl||e.isl)&&!!Store.rec(e.tid).hidden===state.showHid&&FSETS.every(f=>!state[f].size||state[f].has(e[f]))&&(!q||e.hay.includes(q))
     &&(!state.fav||Store.rec(e.tid).fav)&&(!state.my.size||state.my.has(Store.rec(e.tid).status))
     &&whenOk(e)&&(!state.isnew||e.isNew)&&(!state.first||inFirstWindow(e))&&(state.budget==null||(e.tripEst!=null&&e.tripEst<=state.budget)));
@@ -865,6 +896,7 @@ function resetFilters(){
   $$('.frow .chip').forEach(b=>b.setAttribute('aria-pressed','false'));
 }
 $('#q').oninput=e=>{state.q=e.target.value;render()};
+$('#cmp-toggle').onclick=()=>{cmpOn=!cmpOn;renderLikes()};
 $('#when').onchange=e=>{state.when=e.target.value;$('#period').hidden=state.when!=='custom';render()};
 $('#pfrom').onchange=e=>{state.from=e.target.value||null;render()};$('#pto').onchange=e=>{state.to=e.target.value||null;render()};
 $('#sort').onchange=e=>{state.sort=e.target.value;render()};
