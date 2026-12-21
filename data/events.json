@@ -53,7 +53,10 @@
 "content_score": 4,
 "source_url": "https://www.wimhofmethod.com/expeditions",
 "checked": "2026-12-21",
-"region": "Мир"
+"region": "Мир",
+"img": "img/bloggers-wim-hof-winter-expedition-sweden-2027.jpg",
+"img_page": "https://www.wimhofmethod.com/expeditions",
+"video": "otdel4-pbkg"
 },
 {
 "type": "blogger_show",
@@ -160,7 +163,8 @@
 "source_url": "https://bestlifeadventures.com/everest-base-camp-2027",
 "fit_note": "Нет данных.",
 "checked": "2026-12-21",
-"region": "Азия"
+"region": "Азия",
+"video": "sDN_PaYjvKQ"
 },
 {
 "type": "blogger_show",
@@ -264,7 +268,8 @@
 "source_url": "https://bestlifeadventures.com/expeditions",
 "fit_note": "Нет данных.",
 "checked": "2026-12-21",
-"region": "Азия"
+"region": "Азия",
+"video": "8OMHIuAcpiw"
 },
 {
 "type": "blogger_show",
@@ -318,7 +323,9 @@
 "source_url": "https://nepalimsya.com/ru/tours/",
 "fit_note": "Нет данных.",
 "checked": "2026-12-21",
-"region": "Азия"
+"region": "Азия",
+"img": "img/bloggers-nepalimsya-nepal-trek-apr-2027.jpg",
+"img_page": "https://nepalimsya.com/ru/tours/"
 },
 {
 "type": "blogger_show",
@@ -371,7 +378,9 @@
 "fit_note": "Нет данных.",
 "access_note": "unknown",
 "checked": "2026-12-21",
-"region": "Мир"
+"region": "Мир",
+"img": "img/bloggers-nepalimsya-bhutan-lay-valley-may-2027.jpg",
+"img_page": "https://nepalimsya.com/ru/tours/"
 },
 {
 "type": "blogger_show",
@@ -424,7 +433,9 @@
 "fit_note": "Нет данных.",
 "access_note": "unknown",
 "checked": "2026-12-21",
-"region": "Азия"
+"region": "Азия",
+"img": "img/bloggers-nepalimsya-ladakh-markha-aug-2027.jpg",
+"img_page": "https://nepalimsya.com/ru/tours/"
 },
 {
 "type": "blogger_show",
@@ -479,7 +490,10 @@
 "content_score": 4,
 "source_url": "https://www.freedivingfamily.com/",
 "checked": "2026-12-21",
-"region": "ЮВА"
+"region": "ЮВА",
+"img": "img/bloggers-deep-week-bali-2027.jpg",
+"img_page": "https://www.youtube.com/@AdamFreediver",
+"video": "CgsA5i6MGaQ"
 },
 {
 "type": "blogger_show",
@@ -532,7 +546,10 @@
 "apply_url": "https://freedivingfamily.as.me/?appointmentType=100892408",
 "lang_note": "unknown",
 "checked": "2026-12-21",
-"region": "ЮВА"
+"region": "ЮВА",
+"img": "img/bloggers-deep-week-thailand-2027.jpg",
+"img_page": "https://www.freedivingfamily.com/deep-week-thailand",
+"video": "z9ApRHfW7uw"
 },
 {
 "type": "blogger_show",
@@ -585,7 +602,10 @@
 "source_url": "https://raymears.com/products/arctic-bushcraft-in-the-northern-forest-with-ray-mears",
 "lang_note": "unknown",
 "checked": "2026-12-21",
-"region": "Мир"
+"region": "Мир",
+"img": "img/bloggers-ray-mears-arctic-bushcraft-finland-2027.jpg",
+"img_page": "https://raymears.com/products/arctic-bushcraft-in-the-northern-forest-with-ray-mears",
+"video": "vpEZ7AN78Ek"
 },
 {
 "type": "blogger_show",
@@ -636,7 +656,9 @@
 "lang_note": "unknown",
 "trip_note": "unknown",
 "checked": "2026-12-21",
-"region": "Мир"
+"region": "Мир",
+"img": "img/bloggers-bear-grylls-survival-academy-uk.jpg",
+"img_page": "https://www.beargryllssurvivalacademy.com/"
 },
 {
 "type": "blogger_show",
@@ -692,7 +714,10 @@
 "lang_note": "unknown",
 "trip_note": "unknown",
 "checked": "2026-12-21",
-"region": "Мир"
+"region": "Мир",
+"img": "img/bloggers-andrew-skurka-guided-trips-2027.jpg",
+"img_page": "https://andrewskurka.com/guided-trips",
+"video": "u6liC3xGobs"
 },
 {
 "type": "blogger_show",
@@ -796,7 +821,8 @@
 "lang_note": "unknown",
 "trip_note": "unknown",
 "checked": "2026-12-21",
-"region": "Мир"
+"region": "Мир",
+"video": "p4GTmh91tRE"
 },
 {
 "type": "blogger_show",
@@ -1008,7 +1034,10 @@
 "lang_note": "Инструкторы и материалы на английском.",
 "date_status": "confirmed",
 "last_edition": "2026-11",
-"region": "ЮВА"
+"region": "ЮВА",
+"img": "img/islands-dis-philippines-coron-2027.jpg",
+"img_page": "https://www.desertislandsurvival.com/",
+"video": "yoNMlWXfhmU"
 },
 {
 "prize": "Нет приза; опыт и контент для блога",
@@ -1060,7 +1089,10 @@
 "lang_note": "Инструкторы и материалы на английском.",
 "date_status": "confirmed",
 "last_edition": "2026-11",
-"region": "Мир"
+"region": "Мир",
+"img": "img/islands-dis-maldives-2027.jpg",
+"img_page": "https://www.desertislandsurvival.com/",
+"video": "yoNMlWXfhmU"
 },
 {
 "prize": "Нет приза; опыт и контент для блога",
@@ -1112,7 +1144,10 @@
 "lang_note": "Инструкторы и материалы на английском.",
 "date_status": "confirmed",
 "last_edition": "2026-11",
-"region": "Мир"
+"region": "Мир",
+"img": "img/islands-dis-panama-2027.jpg",
+"img_page": "https://www.desertislandsurvival.com/",
+"video": "yoNMlWXfhmU"
 },
 {
 "prize": "Нет приза; опыт и контент для блога",
@@ -1164,7 +1199,10 @@
 "lang_note": "Инструкторы и материалы на английском.",
 "date_status": "confirmed",
 "last_edition": "2026",
-"region": "Мир"
+"region": "Мир",
+"img": "img/islands-dis-tonga-2027.jpg",
+"img_page": "https://www.desertislandsurvival.com/",
+"video": "yoNMlWXfhmU"
 },
 {
 "prize": "Нет приза; опыт и контент для блога",
@@ -1214,7 +1252,8 @@
 "lang_note": "Сайт на английском (в первом поиске упоминались и испанская/французская/русская версии), контакт Singapore 10:00-14:00.",
 "date_status": null,
 "last_edition": "2026",
-"region": "ЮВА"
+"region": "ЮВА",
+"video": "hsZcYG5RKdM"
 },
 {
 "prize": "Нет приза; опыт и контент для блога",
@@ -1466,7 +1505,9 @@
 "lang_note": "Английский.",
 "last_edition": "2026-12-13",
 "source_url": "https://icemarathon.com/registration",
-"region": "Мир"
+"region": "Мир",
+"img": "img/elite-antarctic-ice-marathon-2027.jpg",
+"img_page": "https://icemarathon.com/registration"
 },
 {
 "tier": "elite",
@@ -1515,7 +1556,9 @@
 "lang_note": "Английский.",
 "last_edition": "unknown",
 "source_url": "https://npmarathon.com/summer/2027",
-"region": "Мир"
+"region": "Мир",
+"img": "img/elite-north-pole-marathon-summer-2027.jpg",
+"img_page": "https://npmarathon.com/summer/2027"
 },
 {
 "tier": "elite",
@@ -1666,7 +1709,9 @@
 "date_status": "expected",
 "last_edition": "2026-27 season",
 "source_url": "https://white-desert.com/",
-"region": "Мир"
+"region": "Мир",
+"img": "img/elite-white-desert-antarctica.jpg",
+"img_page": "https://white-desert.com/"
 },
 {
 "tier": "elite",
@@ -1816,7 +1861,9 @@
 "date_status": "expected",
 "last_edition": "2026",
 "source_url": "https://polartravelclub.ru/arktika/franz-josef-land-arctic-for-explorers/378/",
-"region": "Россия и СНГ"
+"region": "Россия и СНГ",
+"img": "img/elite-polar-travel-club-franz-josef-land-2027.jpg",
+"img_page": "https://polartravelclub.ru/arktika/franz-josef-land-arctic-for-explorers/378/"
 },
 {
 "tier": "elite",
@@ -1916,7 +1963,10 @@
 "date_status": "expected",
 "last_edition": "2025 (Peking to Paris)",
 "source_url": "https://www.hero-era.com/rallies/2027/09/sahara-challenge-2027",
-"region": "Мир"
+"region": "Мир",
+"img": "img/elite-hero-era-sahara-challenge-2027.jpg",
+"img_page": "https://www.hero-era.com/rallies/2027/09/sahara-challenge-2027",
+"video": "UnWkFAZHzYU"
 },
 {
 "tier": "elite",
@@ -2014,7 +2064,9 @@
 "lang_note": "Английский.",
 "last_edition": "unknown",
 "source_url": "https://cooksonadventures.com/",
-"region": "Мир"
+"region": "Мир",
+"img": "img/elite-cookson-adventures-private-expeditions.jpg",
+"img_page": "https://cooksonadventures.com/"
 },
 {
 "tier": "elite",
@@ -2064,7 +2116,9 @@
 "last_edition": "unknown",
 "island": true,
 "source_url": "https://www.aquaexpeditions.com/destinations/indonesia-cruise/raja-ampat-cruise",
-"region": "ЮВА"
+"region": "ЮВА",
+"img": "img/elite-aqua-expeditions-raja-ampat.jpg",
+"img_page": "https://www.aquaexpeditions.com/destinations/indonesia-cruise/raja-ampat-cruise"
 },
 {
 "tier": "elite",
@@ -2213,7 +2267,9 @@
 "lang_note": "Международная серия (HYROX): регистрация и брифинг на английском, много иностранных участников.",
 "date_status": "expected",
 "last_edition": "2026-12",
-"region": "Малайзия"
+"region": "Малайзия",
+"img": "img/sea-hyrox-kuala-lumpur.jpg",
+"img_page": "https://malaysia.hyrox.com/event/hyrox-airasia-kuala-lumpur-season-26-27-gjo5z9"
 },
 {
 "id": "sea-viper-challenge-malaysia",
@@ -2266,7 +2322,9 @@
 "lang_note": "Крупнейшая местная малайзийская серия, англоязычный сайт и иностранцы участвуют, часть брифинга и атмосферы на малайском.",
 "date_status": "expected",
 "last_edition": "2025-12",
-"region": "Малайзия"
+"region": "Малайзия",
+"img": "img/sea-viper-challenge-malaysia.jpg",
+"img_page": "https://toughasia.com/a-new-chapter-begins-viper-challenge-heads-south-to-johor-under-muse-group-sdn-bhd/"
 },
 {
 "id": "sea-red-bull-power-race-malaysia",
@@ -2317,7 +2375,9 @@
 "lang_note": "Национальный отбор Red Bull Malaysia, информация на английском, но формат ориентирован на местных.",
 "date_status": "expected",
 "last_edition": "2026-09",
-"region": "Малайзия"
+"region": "Малайзия",
+"img": "img/sea-red-bull-power-race-malaysia.jpg",
+"img_page": "https://redbullsport.com/power-race/2026"
 },
 {
 "id": "sea-peninsular-divide",
@@ -2424,7 +2484,9 @@
 "lang_fit": "unknown",
 "languages": "не удалось определить",
 "lang_note": "Язык обучения курса в Лумуте не подтверждён, курс ведёт малайзийский центр.",
-"region": "Малайзия"
+"region": "Малайзия",
+"img": "img/sea-outward-bound-malaysia-classic.jpg",
+"img_page": "https://www.outwardbound.my/programme-schedule/"
 },
 {
 "id": "sea-xterra-borneo-sarawak",
@@ -2473,7 +2535,9 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Международная серия XTERRA, регистрация на английском, иностранцы участвуют.",
-"region": "Малайзия"
+"region": "Малайзия",
+"img": "img/sea-xterra-borneo-sarawak.jpg",
+"img_page": "https://xterraplanet.com/event/xterra-borneo-sarawak"
 },
 {
 "id": "sea-hyrox-singapore",
@@ -2525,7 +2589,9 @@
 "languages": "английский",
 "lang_note": "Международная серия (HYROX): регистрация и брифинг на английском, много иностранных участников.",
 "last_edition": "2026-11",
-"region": "ЮВА"
+"region": "ЮВА",
+"img": "img/sea-hyrox-singapore.jpg",
+"img_page": "https://singapore.hyrox.com/event/hyrox-singapore-national-stadium-season-27-28-2qtwnt"
 },
 {
 "id": "sea-hyrox-bangkok",
@@ -2574,7 +2640,9 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Международная серия (HYROX): регистрация и брифинг на английском, много иностранных участников.",
-"region": "ЮВА"
+"region": "ЮВА",
+"img": "img/sea-hyrox-bangkok.jpg",
+"img_page": "https://hyrox.com/event/hyrox-bangkok/"
 },
 {
 "id": "sea-spartan-race-thailand-pattaya",
@@ -2626,7 +2694,9 @@
 "lang_note": "Международная серия (Spartan): регистрация и брифинг на английском, много иностранных участников.",
 "date_status": "expected",
 "last_edition": "2026-08",
-"region": "ЮВА"
+"region": "ЮВА",
+"img": "img/sea-spartan-race-thailand-pattaya.jpg",
+"img_page": "https://th.spartan.com/en/races/pattaya2026"
 },
 {
 "id": "sea-spartan-chiang-rai-super-world-championship",
@@ -2677,7 +2747,9 @@
 "lang_note": "Международная серия (Spartan): регистрация и брифинг на английском, много иностранных участников.",
 "date_status": "expected",
 "last_edition": "2026-12",
-"region": "ЮВА"
+"region": "ЮВА",
+"img": "img/sea-spartan-chiang-rai-super-world-championship.jpg",
+"img_page": "https://th.spartan.com/en/races"
 },
 {
 "id": "sea-tough-mudder-thailand",
@@ -2728,7 +2800,9 @@
 "lang_note": "Международная серия (Tough Mudder): регистрация и брифинг на английском, много иностранных участников.",
 "date_status": "expected",
 "last_edition": "2026-05",
-"region": "ЮВА"
+"region": "ЮВА",
+"img": "img/sea-tough-mudder-thailand.jpg",
+"img_page": "https://th.spartan.com/en/races"
 },
 {
 "id": "sea-deka-fit-bangkok",
@@ -2835,7 +2909,9 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Международная серия (HYROX): регистрация и брифинг на английском, много иностранных участников.",
-"region": "ЮВА"
+"region": "ЮВА",
+"img": "img/sea-hyrox-hanoi.jpg",
+"img_page": "https://vietnam.hyrox.com/event/hyrox-hanoi-season-26-27-31sau9"
 },
 {
 "id": "sea-hyrox-jakarta",
@@ -2935,7 +3011,10 @@
 "lang_fit": "unknown",
 "languages": "не удалось определить",
 "lang_note": "Правила и язык участия не опубликованы.",
-"region": "ЮВА"
+"region": "ЮВА",
+"img": "img/sea-bali-battlegrounds.jpg",
+"img_page": "https://rightreasons.net/bali-battlegrounds",
+"video": "7MAycOjCWYY"
 },
 {
 "id": "sea-large-minority-cambodia-tuk-tuk-adventure",
@@ -2986,7 +3065,10 @@
 "languages": "английский",
 "lang_note": "Международный оператор Large Minority, всё на английском, участники из многих стран.",
 "last_edition": "2026-10",
-"region": "ЮВА"
+"region": "ЮВА",
+"img": "img/sea-large-minority-cambodia-tuk-tuk-adventure.jpg",
+"img_page": "https://www.wetravel.com/trips/cambodia-tuk-tuk-adventure-january-2027-large-minority-3111348969",
+"video": "Ijv84splqsU"
 },
 {
 "id": "sea-large-minority-tuk-tuk-shorts-cambodia",
@@ -3190,7 +3272,9 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Международная серия (DEKA): регистрация и брифинг на английском, много иностранных участников.",
-"region": "ЮВА"
+"region": "ЮВА",
+"img": "img/sea-deka-fit-philippines.jpg",
+"img_page": "https://ph.spartan.com/en/races"
 },
 {
 "id": "sea-penang-international-dragon-boat-regatta",
@@ -3241,7 +3325,9 @@
 "lang_note": "Международная регатта (68 команд из 13 стран и регионов), но организация на уровне правительства штата Пинанг, часть брифинга местная.",
 "date_status": "expected",
 "last_edition": "2026-11",
-"region": "Малайзия"
+"region": "Малайзия",
+"img": "img/sea-penang-international-dragon-boat-regatta.jpg",
+"img_page": "https://www.penangdragonboat.gov.my"
 },
 {
 "id": "sea-hulu-selangor-adventure-challenge",
@@ -3398,7 +3484,9 @@
 "lang_fit": "mixed",
 "languages": "английский, малайский",
 "lang_note": "Школа выживания Orang Asli принимает иностранцев, занятия на английском с местным колоритом.",
-"region": "Малайзия"
+"region": "Малайзия",
+"img": "img/sea-jungle-school-gombak.jpg",
+"img_page": "https://says.com/my/lifestyle/fun-jungle-school-gombak-orang-asli"
 },
 {
 "id": "sea-chinatown-chaos-singapore",
@@ -3445,7 +3533,9 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Туристический квест в Сингапуре, всё на английском, участвуют иностранцы.",
-"region": "ЮВА"
+"region": "ЮВА",
+"img": "img/sea-chinatown-chaos-singapore.jpg",
+"img_page": "https://www.littledayout.com/chinatown-chaos-singapore-hunt-race/"
 },
 {
 "country": "Singapore",
@@ -3496,7 +3586,8 @@
 "visa_note": "Сингапур: гражданам РФ нужна виза или eVisa заранее (проверить на ICA перед поездкой); резидентство в Малайзии само по себе въезд не открывает.",
 "access_note": "Ограничений по гражданству в FAQ нет; въезд в Сингапур по правилам ICA.",
 "lang_note": "Страницы и правила на английском; язык брифинга не указан.",
-"region": "ЮВА"
+"region": "ЮВА",
+"video": "10aXcs3zvqs"
 },
 {
 "country": "Malaysia",
@@ -3596,7 +3687,9 @@
 "visa_note": "Малайзия: вы там резиденты, въезд не вопрос.",
 "access_note": "Ограничений по гражданству на странице нет, въезд простой.",
 "lang_note": "Страница на английском, курорт международный.",
-"region": "Малайзия"
+"region": "Малайзия",
+"img": "img/sea-chapmans-challenge-pangkor-laut.jpg",
+"img_page": "https://www.pangkorlautresort.com/signature-events/chapmans-challenge/"
 },
 {
 "id": "global-rickshaw-run",
@@ -3650,7 +3743,10 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Международный оператор The Adventurists (Mongol Derby — Equestrian Events), всё на английском, участники из многих стран.",
-"region": "Азия"
+"region": "Азия",
+"img": "img/global-rickshaw-run.jpg",
+"img_page": "https://theadventurists.com/rickshaw-run",
+"video": "HuYqyIKNNjs"
 },
 {
 "id": "global-mongol-rally",
@@ -3700,7 +3796,9 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Международный оператор The Adventurists (Mongol Derby — Equestrian Events), всё на английском, участники из многих стран.",
-"region": "Мир"
+"region": "Мир",
+"img": "img/global-mongol-rally.jpg",
+"img_page": "https://theadventurists.com/mongol-rally"
 },
 {
 "id": "global-monkey-run",
@@ -3753,7 +3851,9 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Международный оператор The Adventurists (Mongol Derby — Equestrian Events), всё на английском, участники из многих стран.",
-"region": "Мир"
+"region": "Мир",
+"img": "img/global-monkey-run.jpg",
+"img_page": "https://theadventurists.com/monkey-run"
 },
 {
 "id": "global-large-minority-tuk-tuk",
@@ -3810,7 +3910,8 @@
 "lang_note": "Международный оператор Large Minority, английский, участники из разных стран.",
 "date_status": null,
 "last_edition": null,
-"region": "Азия"
+"region": "Азия",
+"video": "dUsBUx2x_Pw"
 },
 {
 "id": "global-tuk-tuk-tournament",
@@ -3862,7 +3963,9 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Международный тук-тук-ралли на Шри-Ланке, английский, иностранные команды.",
-"region": "Азия"
+"region": "Азия",
+"img": "img/global-tuk-tuk-tournament.jpg",
+"img_page": "https://www.tuktuktournament.com/"
 },
 {
 "id": "global-rickshaw-challenge-india",
@@ -3916,7 +4019,8 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Англоязычный набор Travel Scientists, иностранные команды.",
-"region": "Азия"
+"region": "Азия",
+"video": "hCHbd6nuYX0"
 },
 {
 "id": "global-baltic-sea-circle",
@@ -4015,7 +4119,8 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Международный оператор, английский рабочий язык, участники из многих стран.",
-"region": "Мир"
+"region": "Мир",
+"video": "5bGBxmIVC6I"
 },
 {
 "id": "global-balkan-express",
@@ -4064,7 +4169,8 @@
 "lang_fit": "mixed",
 "languages": "английский, немецкий",
 "lang_note": "Организатор SAC, часть материалов на немецком, участвуют иностранцы.",
-"region": "Мир"
+"region": "Мир",
+"video": "fC_4-vpUiGo"
 },
 {
 "id": "global-europraid",
@@ -4166,7 +4272,8 @@
 "lang_fit": "mixed",
 "languages": "испанский, английский",
 "lang_note": "Сайт на испанском и английском, участники в основном испаноязычные.",
-"region": "Мир"
+"region": "Мир",
+"video": "2QiTRZz85wk"
 },
 {
 "id": "global-carbage-run",
@@ -4215,7 +4322,8 @@
 "lang_note": "Международный оператор, английский рабочий язык, участники из многих стран.",
 "date_status": "expected",
 "last_edition": null,
-"region": "Мир"
+"region": "Мир",
+"video": "6NjUgT4QCMU"
 },
 {
 "id": "global-global-scavenger-hunt",
@@ -4485,7 +4593,9 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Международная серия (Spartan): регистрация и брифинг на английском, много иностранных участников.",
-"region": "Мир"
+"region": "Мир",
+"img": "img/global-spartan-race.jpg",
+"img_page": "https://uk.spartan.com/en/race/find-race"
 },
 {
 "id": "global-tough-mudder",
@@ -4593,7 +4703,9 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Международная серия (DEKA): регистрация и брифинг на английском, много иностранных участников.",
-"region": "Мир"
+"region": "Мир",
+"img": "img/global-deka-fit-team.jpg",
+"img_page": "https://uk.spartan.com/en/race/find-race"
 },
 {
 "id": "global-otillo-swimrun-experience",
@@ -4648,7 +4760,9 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Международная серия ÖTILLÖ, английский, участники из многих стран.",
-"region": "Мир"
+"region": "Мир",
+"img": "img/global-otillo-swimrun-experience.jpg",
+"img_page": "https://otilloswimrun.com/races/"
 },
 {
 "id": "global-man-v-horse",
@@ -4797,7 +4911,9 @@
 "lang_fit": "international",
 "languages": "английский, французский",
 "lang_note": "Международная серия MdS, двуязычные брифинги, участники из десятков стран.",
-"region": "Мир"
+"region": "Мир",
+"img": "img/global-mds-120.jpg",
+"img_page": "https://registration.marathondessables.com/event/mds-jordan-november-2027"
 },
 {
 "id": "global-red-bull-400",
@@ -4952,7 +5068,9 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Международная серия ARWS, английский, команды из разных стран.",
-"region": "Мир"
+"region": "Мир",
+"img": "img/global-arws-short-formats.jpg",
+"img_page": "https://arworldseries.com/races/st-lawrence-adventure-race-2027-canada"
 },
 {
 "id": "global-questars",
@@ -5010,7 +5128,9 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Британская серия приключенческих гонок на английском, иностранцы участвуют.",
-"region": "Мир"
+"region": "Мир",
+"img": "img/global-questars.jpg",
+"img_page": "https://www.questars.co.uk/"
 },
 {
 "id": "global-rat-race",
@@ -5065,7 +5185,9 @@
 "note": "Прошлый выпуск: июнь 2026 (точные даты не сохранены)"
 }
 ],
-"region": "Мир"
+"region": "Мир",
+"img": "img/global-rat-race.jpg",
+"img_page": "https://www.ratrace.com/events"
 },
 {
 "id": "global-wallah-run",
@@ -5114,7 +5236,9 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Международный оператор The Adventurists, всё на английском, команды из разных стран.",
-"region": "Азия"
+"region": "Азия",
+"img": "img/global-wallah-run.jpg",
+"img_page": "https://theadventurists.com/wallah-run"
 },
 {
 "id": "global-dakar-banjul-challenge",
@@ -5163,7 +5287,8 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Британский организатор, сайт и форма на английском.",
-"region": "Мир"
+"region": "Мир",
+"video": "6_UIkmE49n8"
 },
 {
 "id": "global-silk-road-rally",
@@ -5212,7 +5337,9 @@
 "lang_fit": "international",
 "languages": "английский, русский (сайт на 7 языках, включая оба)",
 "lang_note": "Сайт на английском, немецком, турецком, итальянском, французском, русском и испанском; рабочий язык ралли на странице не указан — уточнить у организатора.",
-"region": "Мир"
+"region": "Мир",
+"img": "img/global-silk-road-rally.jpg",
+"img_page": "https://silkroad-rally.com/en/"
 },
 {
 "id": "china_training-kungfu-camp-asya-tengzhou",
@@ -5310,7 +5437,9 @@
 "lang_fit": "mixed",
 "languages": "китайский, английский (перевод)",
 "lang_note": "Преподают по-китайски с переводом на английский, иностранцы принимаются.",
-"region": "Китай"
+"region": "Китай",
+"img": "img/china_training-shaolin-temple-center-china-handan.jpg",
+"img_page": "https://worldofmartialarts.pro/ru/archives/7176"
 },
 {
 "id": "china_training-maling-shaolin-kung-fu-academy",
@@ -5357,7 +5486,10 @@
 "lang_fit": "mixed",
 "languages": "китайский, английский (переводчик)",
 "lang_note": "Занятия идут с переводчиком на английский, сайт на английском.",
-"region": "Китай"
+"region": "Китай",
+"img": "img/china_training-maling-shaolin-kung-fu-academy.jpg",
+"img_page": "https://shaolin-kungfu.com/",
+"video": "t_foVMP24LQ"
 },
 {
 "id": "china_training-shaolin-yuntai-kung-fu-school",
@@ -5404,7 +5536,10 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Школа для иностранцев, английский сайт и обучение на английском.",
-"region": "Китай"
+"region": "Китай",
+"img": "img/china_training-shaolin-yuntai-kung-fu-school.jpg",
+"img_page": "https://shaolin-yuntai.com/",
+"video": "q234pkfqYpw"
 },
 {
 "id": "china_training-kunyu-mountain-shaolin-academy",
@@ -5451,7 +5586,10 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Академия много лет принимает иностранцев, англоязычная подача.",
-"region": "Китай"
+"region": "Китай",
+"img": "img/china_training-kunyu-mountain-shaolin-academy.jpg",
+"img_page": "https://www.chineseshaolins.com/",
+"video": "4EgAERGb590"
 },
 {
 "id": "china_training-qufu-shaolin-kung-fu-school",
@@ -5498,7 +5636,10 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Школа для иностранцев, заявленный английский.",
-"region": "Китай"
+"region": "Китай",
+"img": "img/china_training-qufu-shaolin-kung-fu-school.jpg",
+"img_page": "https://www.shaolinskungfu.com/",
+"video": "QaDs4gc8Tnk"
 },
 {
 "id": "china_training-wudang-taoist-traditional-kungfu-academy",
@@ -5545,7 +5686,10 @@
 "lang_fit": "mixed",
 "languages": "китайский, английский (перевод)",
 "lang_note": "Учителя говорят по-китайски, обучение с переводом на английский.",
-"region": "Китай"
+"region": "Китай",
+"img": "img/china_training-wudang-taoist-traditional-kungfu-academy.jpg",
+"img_page": "https://www.wudangwushu.com/",
+"video": "wCv2sNqQwBw"
 },
 {
 "id": "china_training-spartan-race-china",
@@ -5598,7 +5742,10 @@
 "lang_note": "Международный бренд Spartan, но китайский сайт cn.spartan.com и локальная подача; иностранцам нужен паспорт.",
 "date_status": "expected",
 "last_edition": "2026-11",
-"region": "Китай"
+"region": "Китай",
+"img": "img/china_training-spartan-race-china.jpg",
+"img_page": "https://cn.spartan.com/en/race/find-race",
+"video": "nbqWh9VG2VY"
 },
 {
 "id": "china_training-hyrox-asia-mixed-doubles",
@@ -5654,7 +5801,10 @@
 "note": "Куала-Лумпур, 10-13 дек 2026 (прошёл)"
 }
 ],
-"region": "Китай"
+"region": "Китай",
+"img": "img/china_training-hyrox-asia-mixed-doubles.jpg",
+"img_page": "https://hyrox.com/event/hyrox-hong-kong/",
+"video": "DBlIIJIFWSQ"
 },
 {
 "id": "china_training-oxfam-trailwalker-hong-kong",
@@ -5705,7 +5855,10 @@
 "lang_note": "Гонконгский благотворительный трейл, английский и китайский на равных, много местных.",
 "date_status": "expected",
 "last_edition": "2026-11",
-"region": "Китай"
+"region": "Китай",
+"img": "img/china_training-oxfam-trailwalker-hong-kong.jpg",
+"img_page": "https://www.oxfam.org.hk/en/news-and-publication/otw2026",
+"video": "B7oZaStTe_k"
 },
 {
 "id": "china_training-kinabalu-via-ferrata-mountain-torq",
@@ -5752,7 +5905,10 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Англоязычные гиды и бронирование, много иностранных туристов.",
-"region": "Малайзия"
+"region": "Малайзия",
+"img": "img/china_training-kinabalu-via-ferrata-mountain-torq.jpg",
+"img_page": "https://www.mountkinabalu.com/packages/2d1n-mount-kinabalu-climb-with-ferrata-wtt",
+"video": "kXKvXn35Txk"
 },
 {
 "id": "china_training-kiau-jungle-survival-camp-borneo",
@@ -5799,7 +5955,9 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Англоязычный гид, программа для туристов.",
-"region": "Малайзия"
+"region": "Малайзия",
+"img": "img/china_training-kiau-jungle-survival-camp-borneo.jpg",
+"img_page": "https://www.amazingborneo.com/package/borneo-jungle-trek-2d1n-survival-learning-camp-in-kiau"
 },
 {
 "id": "china_training-tiger-muay-thai-phuket",
@@ -5846,7 +6004,10 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Программа для иностранцев, обучение и брифинги на английском.",
-"region": "ЮВА"
+"region": "ЮВА",
+"img": "img/china_training-tiger-muay-thai-phuket.jpg",
+"img_page": "https://www.tigermuaythai.com/",
+"video": "lWPZMEhY1lA"
 },
 {
 "id": "china_training-titan-fitness-camp-phuket",
@@ -5893,7 +6054,10 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Программа для иностранцев, обучение и брифинги на английском.",
-"region": "ЮВА"
+"region": "ЮВА",
+"img": "img/china_training-titan-fitness-camp-phuket.jpg",
+"img_page": "https://bookretreats.com/organizers/o/titan-fitness-camp-phuket",
+"video": "WAgpBAET5Tw"
 },
 {
 "id": "china_training-thanyapura-fit-healthy-retreat",
@@ -5940,7 +6104,10 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Программа для иностранцев, обучение и брифинги на английском.",
-"region": "ЮВА"
+"region": "ЮВА",
+"img": "img/china_training-thanyapura-fit-healthy-retreat.jpg",
+"img_page": "https://www.compareretreats.com/retreat/7-30-night-thanyapura-fit-healthy-retreat",
+"video": "ZMO1wUoPKAw"
 },
 {
 "id": "china_training-koh-tao-freediving-black-turtle",
@@ -5995,7 +6162,9 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Программа для иностранцев, обучение и брифинги на английском.",
-"region": "ЮВА"
+"region": "ЮВА",
+"img": "img/china_training-koh-tao-freediving-black-turtle.jpg",
+"img_page": "https://www.blackturtledive.com/padi-freediving-courses/freediver/"
 },
 {
 "id": "china_training-golgulsa-sunmudo-templestay",
@@ -6042,7 +6211,10 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Программа для иностранцев, обучение и брифинги на английском.",
-"region": "Мир"
+"region": "Мир",
+"img": "img/china_training-golgulsa-sunmudo-templestay.jpg",
+"img_page": "https://www.golgulsa.com",
+"video": "9PuXvUGczD4"
 },
 {
 "id": "china_training-yamabushido-dewa-sanzan",
@@ -6103,7 +6275,10 @@
 "note": "Сезон 2026: последние даты 30-31 октября 2026 (точные даты старта сезона 2026 не фиксировались)"
 }
 ],
-"region": "Азия"
+"region": "Азия",
+"img": "img/china_training-yamabushido-dewa-sanzan.jpg",
+"img_page": "https://yamabushido.jp/",
+"video": "F-oYxfrljN4"
 },
 {
 "id": "china_training-tokyo-sumo-morning-practice",
@@ -6150,7 +6325,10 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Программа для иностранцев, обучение и брифинги на английском.",
-"region": "Азия"
+"region": "Азия",
+"img": "img/china_training-tokyo-sumo-morning-practice.jpg",
+"img_page": "https://www.veltra.com/en/asia/japan/tokyo/a/198032",
+"video": "P1_2s9WwCyQ"
 },
 {
 "id": "china_training-spartan-race-japan",
@@ -6202,7 +6380,10 @@
 "languages": "английский",
 "lang_note": "Международная серия (Spartan): регистрация и брифинг на английском, много иностранных участников.",
 "last_edition": "2026-11",
-"region": "Азия"
+"region": "Азия",
+"img": "img/china_training-spartan-race-japan.jpg",
+"img_page": "https://jp.spartan.com/",
+"video": "M4UXghltu3k"
 },
 {
 "id": "china_training-sivananda-yoga-vacation-neyyar-dam",
@@ -6249,7 +6430,8 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Программа для иностранцев, обучение и брифинги на английском.",
-"region": "Азия"
+"region": "Азия",
+"video": "Aj_BMglRbU0"
 },
 {
 "id": "china_training-cvn-kalari-kalaripayattu-kerala",
@@ -6300,7 +6482,10 @@
 "lang_fit": "mixed",
 "languages": "английский (базовый), малаялам",
 "lang_note": "Принимают иностранцев, английский базовый.",
-"region": "Азия"
+"region": "Азия",
+"img": "img/china_training-cvn-kalari-kalaripayattu-kerala.jpg",
+"img_page": "https://www.keralatourism.org/kalaripayattu/kalari-groups/madhava-matam-cvn-kalari",
+"video": "lS34qEpl83o"
 },
 {
 "id": "china_training-everest-marathon-tenzing-hillary",
@@ -6349,7 +6534,10 @@
 "lang_fit": "international",
 "languages": "английский",
 "lang_note": "Сайт и регистрация на английском, участники из разных стран.",
-"region": "Азия"
+"region": "Азия",
+"img": "img/china_training-everest-marathon-tenzing-hillary.jpg",
+"img_page": "https://www.everestmarathon.com/",
+"video": "oCgB7Wbiw08"
 },
 {
 "id": "russia-kasting-baza-pyatnitsy",
@@ -6445,7 +6633,8 @@
 "lang_note": "Русскоязычное событие или шоу, регистрация и информация на русском.",
 "date_status": "watch",
 "last_edition": null,
-"region": "Мир"
+"region": "Мир",
+"video": "Jkz0tmRCI1Q"
 },
 {
 "id": "russia-beast-games-season-4-watch",
@@ -6494,7 +6683,10 @@
 "lang_note": "Международное шоу на английском, участники из многих стран.",
 "date_status": "watch",
 "last_edition": "2026",
-"region": "Мир"
+"region": "Мир",
+"img": "img/russia-beast-games-season-4-watch.jpg",
+"img_page": "https://www.beastgames.com/",
+"video": "aVoih9O-cuc"
 },
 {
 "id": "russia-gonka-geroev-2027",
@@ -6547,7 +6739,8 @@
 "lang_fit": "international",
 "languages": "русский",
 "lang_note": "Русскоязычное событие или шоу, регистрация и информация на русском.",
-"region": "Россия и СНГ"
+"region": "Россия и СНГ",
+"video": "eoVUoDoQn-U"
 },
 {
 "id": "russia-gonka-geroev-zima-2027",
@@ -6596,7 +6789,8 @@
 "lang_fit": "international",
 "languages": "русский",
 "lang_note": "Русскоязычное событие или шоу, регистрация и информация на русском.",
-"region": "Россия и СНГ"
+"region": "Россия и СНГ",
+"video": "XYIkLO1fUPI"
 },
 {
 "id": "russia-bison-race-2027",
@@ -6645,7 +6839,10 @@
 "lang_fit": "international",
 "languages": "русский",
 "lang_note": "Русскоязычное событие или шоу, регистрация и информация на русском.",
-"region": "Россия и СНГ"
+"region": "Россия и СНГ",
+"img": "img/russia-bison-race-2027.jpg",
+"img_page": "https://bisonrace.by/",
+"video": "sF5JWCr0td4"
 },
 {
 "id": "russia-begushchiy-gorod-2027",
@@ -6699,7 +6896,10 @@
 "lang_fit": "international",
 "languages": "русский",
 "lang_note": "Русскоязычное событие или шоу, регистрация и информация на русском.",
-"region": "Россия и СНГ"
+"region": "Россия и СНГ",
+"img": "img/russia-begushchiy-gorod-2027.jpg",
+"img_page": "https://runcity.org/ru/",
+"video": "zWDCqjJS9dc"
 },
 {
 "id": "russia-ladoga-trofi-2027",
@@ -6749,7 +6949,10 @@
 "lang_fit": "international",
 "languages": "русский",
 "lang_note": "Русскоязычное событие или шоу, регистрация и информация на русском.",
-"region": "Россия и СНГ"
+"region": "Россия и СНГ",
+"img": "img/russia-ladoga-trofi-2027.jpg",
+"img_page": "https://www.ladoga-trophy.ru/fest-7",
+"video": "F3kpalkQlr8"
 },
 {
 "id": "russia-stalnoy-kharakter-2027",
@@ -6800,7 +7003,10 @@
 "lang_fit": "international",
 "languages": "русский",
 "lang_note": "Русскоязычное событие или шоу, регистрация и информация на русском.",
-"region": "Россия и СНГ"
+"region": "Россия и СНГ",
+"img": "img/russia-stalnoy-kharakter-2027.jpg",
+"img_page": "https://steelcharacter.ru/",
+"video": "uzRZd-tMOU0"
 },
 {
 "id": "russia-legion-run-2027",
@@ -6850,7 +7056,10 @@
 "lang_fit": "mixed",
 "languages": "греческий, английский",
 "lang_note": "Греческое событие, английский присутствует, но не подтверждён полностью.",
-"region": "Мир"
+"region": "Мир",
+"img": "img/russia-legion-run-2027.jpg",
+"img_page": "https://legionrun.com/",
+"video": "e5Oj_ywyUXc"
 },
 {
 "id": "russia-rosa-run-anapa-vino-trail",
@@ -6907,7 +7116,10 @@
 "note": "выпуск 2026: 9–10 октября (по прежним данным каталога)"
 }
 ],
-"region": "Россия и СНГ"
+"region": "Россия и СНГ",
+"img": "img/russia-rosa-run-anapa-vino-trail.jpg",
+"img_page": "https://rosarun.ru/",
+"video": "3IuvYgWYHSQ"
 },
 {
 "id": "russia-tengri-ultra",
@@ -6958,7 +7170,8 @@
 "lang_note": "Международный ультра, англоязычные и русскоязычные участники.",
 "date_status": "expected",
 "last_edition": "2026-05",
-"region": "Россия и СНГ"
+"region": "Россия и СНГ",
+"video": "cavWHbCSYCk"
 },
 {
 "id": "russia-race-nation-kazakhstan",
@@ -7007,7 +7220,10 @@
 "lang_note": "Казахстанская серия, русский рабочий язык вместе с казахским.",
 "date_status": "expected",
 "last_edition": "2026",
-"region": "Россия и СНГ"
+"region": "Россия и СНГ",
+"img": "img/russia-race-nation-kazakhstan.jpg",
+"img_page": "https://bes.media/news/kanaty-steny-i-gryaz-uchastniki-race-nation-ispytali-sebya-pod-almaty/",
+"video": "4pnn7PQL-CA"
 },
 {
 "id": "russia-tbilisi-adventure-run-traillab",
@@ -7058,7 +7274,8 @@
 "lang_note": "Язык материалов не проверен.",
 "date_status": "expected",
 "last_edition": "2026-04",
-"region": "Россия и СНГ"
+"region": "Россия и СНГ",
+"video": "ywaLYPB4tfE"
 },
 {
 "id": "russia-yell-sport-fest-armenia",
@@ -7109,7 +7326,10 @@
 "lang_note": "Армянский спортивный фестиваль, русский понимают, но материалы на армянском и английском.",
 "date_status": "expected",
 "last_edition": "2026-10",
-"region": "Россия и СНГ"
+"region": "Россия и СНГ",
+"img": "img/russia-yell-sport-fest-armenia.jpg",
+"img_page": "https://yellextremepark.com/en/yell-sport-fest-2026",
+"video": "CjJGMOb1Psw"
 },
 {
 "id": "russia-kyrgyzstan-trail-issyk-kul",
@@ -7208,7 +7428,10 @@
 "lang_fit": "international",
 "languages": "русский",
 "lang_note": "Русскоязычное событие или шоу, регистрация и информация на русском.",
-"region": "Россия и СНГ"
+"region": "Россия и СНГ",
+"img": "img/russia-ekspeditsiya-trofi-2027.jpg",
+"img_page": "https://expedition-trophy.ru/",
+"video": "PKTRAzJrHzE"
 },
 {
 "checked": "2026-12-21",
@@ -7261,7 +7484,8 @@
 "lang_note": "Русскоязычное событие или шоу, регистрация и информация на русском.",
 "date_status": "expected",
 "last_edition": "2026-06",
-"region": "Россия и СНГ"
+"region": "Россия и СНГ",
+"video": "uqpuRulRxM4"
 },
 {
 "id": "russia-volchitsa-bazovyi-zima",
@@ -7313,7 +7537,10 @@
 "lang_fit": "international",
 "languages": "русский",
 "lang_note": "Русскоязычное событие или шоу, регистрация и информация на русском.",
-"region": "Россия и СНГ"
+"region": "Россия и СНГ",
+"img": "img/russia-volchitsa-bazovyi-zima.jpg",
+"img_page": "https://www.wolfin.ru/courses/",
+"video": "UlVoBlNy5kk"
 },
 {
 "id": "russia-vnedorog-mangistau-2027",
@@ -7362,7 +7589,10 @@
 "lang_fit": "international",
 "languages": "русский",
 "lang_note": "Русскоязычное событие или шоу, регистрация и информация на русском.",
-"region": "Россия и СНГ"
+"region": "Россия и СНГ",
+"img": "img/russia-vnedorog-mangistau-2027.jpg",
+"img_page": "http://expedition.vnedorog.ru/anonce_mangistau2027",
+"video": "1_3vqQS6K8s"
 },
 {
 "id": "russia-vnedorog-avtofest-valdai-2027",
@@ -7412,7 +7642,10 @@
 "lang_fit": "international",
 "languages": "русский",
 "lang_note": "Русскоязычное событие или шоу, регистрация и информация на русском.",
-"region": "Россия и СНГ"
+"region": "Россия и СНГ",
+"img": "img/russia-vnedorog-avtofest-valdai-2027.jpg",
+"img_page": "https://auto-fest.ru",
+"video": "3ljsrpjJ1TU"
 },
 {
 "id": "russia-terra-expedition-tank300-2027",
@@ -7515,7 +7748,10 @@
 "lang_note": "Русскоязычное событие, регистрация и регламент на русском.",
 "date_status": null,
 "last_edition": null,
-"region": "Россия и СНГ"
+"region": "Россия и СНГ",
+"img": "img/russia-arkhyz-wild-trail-2027.jpg",
+"img_page": "https://myrace.info/events/2018",
+"video": "GsAGKvMlCqg"
 },
 {
 "id": "english_tv-squid-game-the-challenge",
@@ -7564,7 +7800,10 @@
 "lang_note": "Глобальный Netflix-формат на английском, в Global-наборах участвуют жители многих стран.",
 "date_status": "watch",
 "last_edition": "2025",
-"region": "Мир"
+"region": "Мир",
+"img": "img/english_tv-squid-game-the-challenge.jpg",
+"img_page": "https://www.squidgamecasting.com/",
+"video": "9rIqPtNZmaU"
 },
 {
 "id": "english_tv-defender-trophy",
@@ -7613,7 +7852,10 @@
 "lang_note": "Требуется свободный английский, участники из разных стран-участниц.",
 "date_status": "expected",
 "last_edition": "2026",
-"region": "Мир"
+"region": "Мир",
+"img": "img/english_tv-defender-trophy.jpg",
+"img_page": "https://www.landroverusa.com/defender/defender-trophy.html",
+"video": "7nQg0sgJyEM"
 },
 {
 "id": "english_tv-gopro-awards",
@@ -7661,7 +7903,8 @@
 "languages": "английский",
 "lang_note": "Глобальный онлайн-конкурс на английском.",
 "last_edition": "2023",
-"region": "Мир"
+"region": "Мир",
+"video": "3t3KeVMxR1Y"
 },
 {
 "id": "english_tv-tourism-dream-job-contests",
@@ -7710,6 +7953,9 @@
 "lang_note": "У каждого конкурса свои условия и язык.",
 "date_status": "watch",
 "last_edition": "2026",
-"region": "Мир"
+"region": "Мир",
+"img": "img/english_tv-tourism-dream-job-contests.jpg",
+"img_page": "https://travelweekly.com.au/is-this-the-best-job-in-the-world-again-tourism-whitsundays-chief-icon-officer-hunt/",
+"video": "Of6EBA1pmdg"
 }
 ]

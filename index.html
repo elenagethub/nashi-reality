@@ -306,7 +306,7 @@ th{font-weight:700}
 h1,h2,h3,.mhead{font-variant-numeric:lining-nums}
 @media (min-width:1100px){
   #v-catalog.on{display:grid;grid-template-columns:300px minmax(0,1fr);gap:0 26px;align-items:start}
-  #v-catalog .filters{grid-column:1;grid-row:1 / span 4;position:sticky;top:64px;max-height:calc(100vh - 80px);overflow-y:auto;scrollbar-width:thin}
+  #v-catalog .filters{grid-column:1;grid-row:1 / span 5;position:sticky;top:64px;max-height:calc(100vh - 80px);overflow-y:auto;scrollbar-width:thin}
   #v-catalog > :not(.filters){grid-column:2}
   #v-catalog .legend{margin-top:2px}
   #v-catalog .frow > span.lbl{width:100%}
@@ -400,6 +400,25 @@ details.fmore > .fbody{display:flex;flex-direction:column;gap:10px;padding-top:6
   .card footer{flex-wrap:wrap;gap:8px}
   input,select,textarea{font-size:16px}
 }
+/* вид приключения: нежный фон карточки + фото и видео */
+.card{--kc:var(--accent);background:color-mix(in srgb,var(--kc) 13%,var(--surface))}
+.k-show{--kc:#c4566c}.k-quest{--kc:#7f64b4}.k-race{--kc:#d58a24}.k-exped{--kc:#2b78ad}.k-camp{--kc:#4c9660}.k-surv{--kc:#8d8a1f}
+.card::before{z-index:2}
+.media{position:relative;margin:-20px -20px 4px;border-radius:22px 22px 0 0;overflow:hidden;aspect-ratio:16/9;background:color-mix(in srgb,var(--kc) 26%,var(--surface))}
+.media img,.media iframe{width:100%;height:100%;object-fit:cover;display:block;border:0}
+.media .kind{position:absolute;left:12px;bottom:12px;background:var(--kc);color:#fff;font-size:12px;font-weight:700;letter-spacing:.02em;padding:4px 11px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.media .play{position:absolute;right:12px;bottom:12px;background:rgba(20,30,38,.74);color:#fff;border:0;border-radius:999px;padding:8px 15px;font-weight:700;font-size:13.5px;cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.media .play:hover{background:rgba(20,30,38,.9)}
+.media.none{aspect-ratio:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:0;padding:18px 16px 4px 20px;background:none}
+.media.none .kind,.media.none .play{position:static;box-shadow:none}
+.media.playing{background:#000}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.kchip{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);padding:7px 13px;border-radius:999px;border:1px solid color-mix(in srgb,var(--kc) 35%,var(--surface));background:color-mix(in srgb,var(--kc) 13%,var(--surface));cursor:pointer}
+.kchip i{width:10px;height:10px;border-radius:50%;background:var(--kc);flex:none}
+.kchip small{font-weight:600;color:var(--muted)}
+.kchip[aria-pressed="true"]{background:var(--kc);border-color:var(--kc);color:#fff}
+.kchip[aria-pressed="true"] i{background:#fff}.kchip[aria-pressed="true"] small{color:#fff}
+@media (max-width:640px){.media{margin:-18px -16px 4px;border-radius:20px 20px 0 0}.media.none{margin-bottom:0;padding:16px 14px 4px 16px}.kchip{font-size:13px;padding:6px 11px}}
 </style>
 </head>
 <body>
@@ -502,6 +521,7 @@ details.fmore > .fbody{display:flex;flex-direction:column;gap:10px;padding-top:6
     <div class="frow" data-f="access_ru"><span class="lbl">Паспорт РФ</span></div>
     <div class="frow" id="myf"><span class="lbl">Мои</span></div>
   </div>
+  <div class="kinds" id="kinds" aria-label="Вид приключения"></div>
   <div class="legend">
     <span><i style="background:var(--good)"></i>низкий риск</span>
     <span><i style="background:var(--warn)"></i>умеренный риск</span>
@@ -745,8 +765,10 @@ const L={
   safety:{low_risk:'низкий',moderate:'умеренный',high:'высокий'}
 };
 const ORDER={region:['Малайзия','ЮВА','Китай','Азия','Россия и СНГ','Мир'],fitness:['beginner','medium','hard','extreme'],costb:['free','lt100','lt500','gt500','unk'],statusb:['open','conf','rec','watch'],access_ru:['open','visa','unknown'],filming:['tv','organizer_media','self_only']};
+const KIND={tv_show:'show',blogger_show:'quest',team_challenge:'quest',obstacle_race:'race',adventure_race:'race',rally_expedition:'exped',training_camp:'camp',survival_course:'surv'};
+const KL={show:'Реалити-шоу',quest:'Квесты и проекты блогеров',race:'Забеги и гонки',exped:'Экспедиции и походы',camp:'Учения и лагеря',surv:'Выживание'};
 const FSETS=['region','type','costb','fitness','filming','statusb','access_ru'];
-const state={showHid:false,region:new Set(),type:new Set(),costb:new Set(),fitness:new Set(),filming:new Set(),statusb:new Set(),access_ru:new Set(),my:new Set(),q:'',sort:'date',isl:false,when:'real',from:null,to:null,fav:false,isnew:false,first:false,budget:null};
+const state={kind:new Set(),showHid:false,region:new Set(),type:new Set(),costb:new Set(),fitness:new Set(),filming:new Set(),statusb:new Set(),access_ru:new Set(),my:new Set(),q:'',sort:'date',isl:false,when:'real',from:null,to:null,fav:false,isnew:false,first:false,budget:null};
 let EV=[],CAT=[];
 
 function projMonth(e){
@@ -758,7 +780,7 @@ function projMonth(e){
   return null;
 }
 function derive(e){
-  e.tid=sid(e.id);
+  e.tid=sid(e.id);e.kind=KIND[e.type]||'exped';
   const c=e.cost_usd_per_person;
   e.costb=c==null||isNaN(c)?'unk':c<=0?'free':c<100?'lt100':c<=500?'lt500':'gt500';
   e.statusb={casting_open:'open',confirmed_2027:'conf',recurring_expected:'rec'}[e.status]||'watch';
@@ -814,10 +836,27 @@ function daysBadge(n){return el('span','days'+(n<14?' crit':''),badgeTxt(n))}
 function paintPill(p,st){p.className='pill s-'+st;p.textContent=SL[st]||'';p.hidden=!st}
 function money(n){return '$'+Math.round(n).toLocaleString('ru-RU')}
 
+function media(e){
+  const v=/^[\w-]{11}$/.test(e.video||'')?e.video:null;
+  const src=e.img||(v?'https://i.ytimg.com/vi/'+v+'/hqdefault.jpg':null);
+  const m=el('div','media'+(src?'':' none'));
+  if(src){const i=new Image();i.loading='lazy';i.decoding='async';i.alt='';i.onerror=()=>{i.remove();m.classList.add('none')};i.src=src;m.append(i)}
+  m.append(el('span','kind',KL[e.kind]));
+  if(v){const b=el('button','play','▶ Видео');b.type='button';b.setAttribute('aria-label','Смотреть видео: '+e.name);
+    b.onclick=()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v+'?autoplay=1&rel=0&playsinline=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='Видео: '+e.name;m.className='media playing';m.replaceChildren(f)};m.append(b)}
+  return m;
+}
+function kindsBar(base){
+  const box=$('#kinds');if(!box)return;box.replaceChildren();
+  Object.keys(KL).forEach(k=>{const n=base.filter(e=>e.kind===k).length;if(!n)return;
+    const b=el('button','kchip k-'+k);b.type='button';b.setAttribute('aria-pressed',state.kind.has(k));
+    b.append(el('i'),document.createTextNode(KL[k]+' '),el('small',null,String(n)));
+    b.onclick=()=>{state.kind.has(k)?state.kind.delete(k):state.kind.add(k);render()};box.append(b)});
+}
 function card(e){
   const t=Store.rec(e.tid);
-  const c=el('article','card s-'+(e.safety==='high'?'high':e.safety==='moderate'?'moderate':'low'));
-  c.id='ev-'+e.tid;c.tabIndex=-1;
+  const c=el('article','card k-'+e.kind+' s-'+(e.safety==='high'?'high':e.safety==='moderate'?'moderate':'low'));
+  c.id='ev-'+e.tid;c.tabIndex=-1;c.append(media(e));
   const h=el('header');h.append(el('h3',null,e.name));
   const f=el('button','fav',t.fav?'♥ В подборке':'♡ Нравится');f.type='button';f.setAttribute('aria-pressed',t.fav);
   f.onclick=()=>{const nf=!Store.rec(e.tid).fav;Store.setTrack(e.tid,{fav:nf});f.textContent=nf?'♥ В подборке':'♡ Нравится';f.setAttribute('aria-pressed',nf);likesCount();if(cur==='likes')renderLikes();else if(state.fav)render()};
@@ -853,6 +892,7 @@ function card(e){
   fact(dl2,'Расчёт поездки',e.trip_note);
   fact(dl2,'Организатор',e.organizer);fact(dl2,'Риск',(L.safety[e.safety]||'')+(e.safety_note?' · '+e.safety_note:''));
   d.append(dl2);
+  const pu=safeUrl(e.img_page);if(e.img&&pu){const a=el('a',null,'Источник фото');a.href=pu;a.target='_blank';a.rel='noopener';a.style.marginRight='14px';d.append(a)}
   const su=safeUrl(e.source_url);if(su&&su!==e.url){const a=el('a',null,'Источник проверки');a.href=su;a.target='_blank';a.rel='noopener';d.append(a)}
   c.append(d);
   const tr=el('div','track');
@@ -885,8 +925,8 @@ const inFirstWindow=e=>{
 };
 function render(){
   const q=state.q.trim().toLowerCase();
-  const BASE=CAT.filter(e=>!e.elite||(state.isl&&e.isl));
-  let list=BASE.filter(e=>(!state.isl||e.isl)&&!!Store.rec(e.tid).hidden===state.showHid&&FSETS.every(f=>!state[f].size||state[f].has(e[f]))&&(!q||e.hay.includes(q))
+  const BASE=CAT.filter(e=>!e.elite||(state.isl&&e.isl));kindsBar(BASE);
+  let list=BASE.filter(e=>(!state.isl||e.isl)&&(!state.kind.size||state.kind.has(e.kind))&&!!Store.rec(e.tid).hidden===state.showHid&&FSETS.every(f=>!state[f].size||state[f].has(e[f]))&&(!q||e.hay.includes(q))
     &&(!state.fav||Store.rec(e.tid).fav)&&(!state.my.size||state.my.has(Store.rec(e.tid).status))
     &&whenOk(e)&&(!state.isnew||e.isNew)&&(!state.first||inFirstWindow(e))&&(state.budget==null||(e.tripEst!=null&&e.tripEst<=state.budget)));
   const s=state.sort;
@@ -907,7 +947,7 @@ function render(){
   $('#count').textContent='Показано '+list.length+' из '+BASE.length+(state.when!=='all'&&nd?' · без объявленной даты ещё '+nd+' (выберите «Все, включая без даты»)':'');
 }
 function resetFilters(){
-  FSETS.forEach(f=>state[f].clear());state.my.clear();state.q='';$('#q').value='';state.fav=false;state.isl=false;state.isnew=false;state.first=false;state.showHid=false;state.budget=null;$('#budget').value='';state.when='real';$('#when').value='real';$('#period').hidden=true;
+  FSETS.forEach(f=>state[f].clear());state.kind.clear();state.my.clear();state.q='';$('#q').value='';state.fav=false;state.isl=false;state.isnew=false;state.first=false;state.showHid=false;state.budget=null;$('#budget').value='';state.when='real';$('#when').value='real';$('#period').hidden=true;
   ['onlyfav','onlyisl','onlynew','firstev','showhid'].forEach(i=>$('#'+i).setAttribute('aria-pressed','false'));
   $$('.frow .chip').forEach(b=>b.setAttribute('aria-pressed','false'));
 }
