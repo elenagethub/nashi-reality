@@ -337,6 +337,9 @@ main{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
 .period{display:flex;gap:8px;flex-wrap:wrap}.period[hidden]{display:none}
 .period label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
 input[type=date]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.card .fav{font-size:13.5px;font-weight:600;white-space:nowrap;flex:none;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
+.card .fav[aria-pressed="true"]{background:#fde8ea;border-color:#f3b9c0;color:#c2334a}
+#likes-n{font-weight:700;color:#c2334a}
 
 /* телефон и планшет */
 .tag{white-space:normal;overflow-wrap:anywhere;max-width:100%}
@@ -406,6 +409,7 @@ details.fmore > .fbody{display:flex;flex-direction:column;gap:10px;padding-top:6
 </div></header>
 <nav class="tabs" aria-label="Разделы"><div class="wrap">
   <a href="#catalog">Каталог</a>
+  <a href="#likes">♥ Нравится<span id="likes-n"></span></a>
   <a href="#my">Мои заявки</a>
   <a href="#calendar">Календарь</a>
   <a href="#archive">Архив</a>
@@ -433,7 +437,7 @@ details.fmore > .fbody{display:flex;flex-direction:column;gap:10px;padding-top:6
           <option value="name">По названию</option>
         </select>
       </label>
-      <button class="chip" id="onlyfav" aria-pressed="false">★ Избранное</button>
+      <button class="chip" id="onlyfav" aria-pressed="false">♥ Нравится</button>
       <button class="chip" id="showhid" aria-pressed="false">Скрытые (0)</button>
       <button class="chip" id="onlynew" aria-pressed="false">Новые за 2 недели</button>
       <label>Когда
@@ -471,6 +475,12 @@ details.fmore > .fbody{display:flex;flex-direction:column;gap:10px;padding-top:6
   <div class="count" id="upd"></div>
   <div class="count" id="count" style="margin-top:2px"></div>
   <div class="grid" id="grid"></div>
+</section>
+
+<section class="view" id="v-likes">
+  <h2 style="margin-top:8px">Нравится</h2>
+  <p class="muted" style="margin:0 0 14px">Только то, что вы отметили сердечком. Чтобы убрать из подборки, нажмите на сердечко ещё раз.</p>
+  <div class="grid" id="likes-grid"></div>
 </section>
 
 <section class="view" id="v-my">
@@ -633,7 +643,7 @@ const Store=(function(){
 })();
 
 /* ---------- routing ---------- */
-const VIEWS=['catalog','my','calendar','archive','plan','gear','shotlist','profile','creators','blind-spots'];
+const VIEWS=['catalog','likes','my','calendar','archive','plan','gear','shotlist','profile','creators','blind-spots'];
 let cur='catalog';
 function route(){
   const h=(location.hash||'').slice(1);cur=VIEWS.includes(h)?h:'catalog';
@@ -646,7 +656,12 @@ function route(){
   renderViews();
   if(cur==='profile')growAll();
 }
-function renderViews(){if(cur==='my')renderMy();else if(cur==='calendar')renderCal();else if(cur==='archive')renderArch()}
+const likedList=()=>CAT.filter(e=>Store.rec(e.tid).fav);
+function likesCount(){const n=likedList().length;const b=$('#likes-n');if(b)b.textContent=n?' '+n:''}
+function renderLikes(){const g=$('#likes-grid');g.textContent='';const l=likedList().sort((a,b)=>(a.upcoming?daysTo(a.sd):a.rolling?5000:9000)-(b.upcoming?daysTo(b.sd):b.rolling?5000:9000));
+  if(!l.length)g.append(el('div','empty','Подборка пока пустая. В каталоге нажмите «♡ Нравится» на карточке, и она появится здесь.'));
+  l.forEach(e=>g.append(card(e)));likesCount()}
+function renderViews(){likesCount();if(cur==='likes')renderLikes();else if(cur==='my')renderMy();else if(cur==='calendar')renderCal();else if(cur==='archive')renderArch()}
 addEventListener('hashchange',route);
 
 /* ---------- catalog ---------- */
@@ -732,8 +747,8 @@ function card(e){
   const c=el('article','card s-'+(e.safety==='high'?'high':e.safety==='moderate'?'moderate':'low'));
   c.id='ev-'+e.tid;c.tabIndex=-1;
   const h=el('header');h.append(el('h3',null,e.name));
-  const f=el('button','fav',t.fav?'★':'☆');f.type='button';f.setAttribute('aria-pressed',t.fav);f.setAttribute('aria-label','В избранное');
-  f.onclick=()=>{const nf=!Store.rec(e.tid).fav;Store.setTrack(e.tid,{fav:nf});f.textContent=nf?'★':'☆';f.setAttribute('aria-pressed',nf);if(state.fav)render()};
+  const f=el('button','fav',t.fav?'♥ В подборке':'♡ Нравится');f.type='button';f.setAttribute('aria-pressed',t.fav);
+  f.onclick=()=>{const nf=!Store.rec(e.tid).fav;Store.setTrack(e.tid,{fav:nf});f.textContent=nf?'♥ В подборке':'♡ Нравится';f.setAttribute('aria-pressed',nf);likesCount();if(cur==='likes')renderLikes();else if(state.fav)render()};
   h.append(f);c.append(h);
   const wl=el('div','whenline '+(e.upcoming?'ok':e.rolling?'any':'no'),e.upcoming?fmtRange(e)+(daysTo(e.sd)>0?' · через '+daysTo(e.sd)+' дн.':''):e.rolling?'В любое время, по записи':'Дата не объявлена'+(e.last_edition?' · последний раз: '+e.last_edition:''));c.append(wl);
   const m=el('div','meta');
@@ -813,7 +828,7 @@ function render(){
     :s==='name'?(a,b)=>String(a.name).localeCompare(String(b.name))
     :(a,b)=>a.startScore-b.startScore);
   const g=$('#grid');g.textContent='';
-  if(!list.length)g.append(el('div','empty',state.fav?'В избранном пока пусто. Отметьте звёздочкой то, что хотите попробовать.':'Под эти фильтры ничего не подошло. Снимите часть фильтров.'));
+  if(!list.length)g.append(el('div','empty',state.fav?'В подборке пока пусто. Нажмите «♡ Нравится» на карточке.':'Под эти фильтры ничего не подошло. Снимите часть фильтров.'));
   list.forEach(e=>g.append(card(e)));
   const nd=CAT.filter(e=>!e.dated).length;
   $('#count').textContent='Показано '+list.length+' из '+CAT.length+(state.when!=='all'&&nd?' · без объявленной даты ещё '+nd+' (выберите «Все, включая без даты»)':'');
