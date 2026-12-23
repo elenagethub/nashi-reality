@@ -831,7 +831,7 @@ function updateMyChips(){
   $$('#myf .chip').forEach(b=>{b.lastChild.textContent=cnt[b.dataset.k]||0});
 }
 const visEV=()=>EV.filter(e=>!Store.rec(e.tid).hidden);
-function fact(dl,k,v,num){if(!v||v==='unknown')return;dl.append(el('dt',null,k));dl.append(el('dd',num?'num':null,v))}
+function fact(dl,k,v,num){if(!v||v==='unknown')return;if(typeof v==='string')v=v.replace(/^unknown\b\s*[:—–-]?\s*/i,'уточняется ').replace(/\bunknown\b/gi,'уточняется').trim();dl.append(el('dt',null,k));dl.append(el('dd',num?'num':null,v))}
 function daysBadge(n){return el('span','days'+(n<14?' crit':''),badgeTxt(n))}
 function paintPill(p,st){p.className='pill s-'+st;p.textContent=SL[st]||'';p.hidden=!st}
 function money(n){return '$'+Math.round(n).toLocaleString('ru-RU')}
